@@ -148,7 +148,87 @@ textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .danger{color:var(--sun)}
 .done{min-height:48px;padding:0 24px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-size:16px}
 
-/* 설정 */
+/* 이달의 별자리 */
+.countrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.countrow .count{margin:0}
+.constel-btn{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--border);font-size:13px;color:var(--acc);white-space:nowrap}
+.hdr-r{display:flex;align-items:center}
+.cwrap{margin-top:8px;border-radius:24px;overflow:hidden}
+.cwrap svg{display:block;width:100%;height:auto}
+.cwrap .cs{cursor:pointer}
+.cwrap .cs:focus{outline:none}
+.cwrap .cs:focus-visible circle.hit{stroke:#FFF1A8;stroke-width:1.5}
+.cwrap .dk{pointer-events:none}
+.cwrap.editing{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cwrap.editing .dk{pointer-events:auto;cursor:grab}
+.cwrap.editing .cs{pointer-events:none}
+.chint{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.cstats{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.cstat{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--border)}
+.cstat small{display:block;font-size:12px;color:var(--sub);margin-bottom:8px}
+.cstat .why{margin:0;font-size:15px;line-height:1.6}
+.ctop{display:flex;align-items:center;gap:12px}
+.ctop .m{width:56px;height:56px;flex:none}
+.ctop b{font-weight:400;font-size:17px}
+.ctop em{font-style:normal;font-size:13px;color:var(--sub)}
+.cdist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cdist span{display:flex;flex-direction:column;align-items:center;padding:8px 0;border-radius:12px;background:var(--card);font-size:12px;color:var(--sub)}
+.cdist span b{font-weight:400;font-size:18px;color:var(--fg)}
+.clife{display:flex;gap:16px}
+.clife div{display:flex;flex-direction:column;align-items:center;font-size:12px;gap:2px}
+.clife .i{width:44px;height:44px}
+.cactions{display:flex;justify-content:center;gap:10px;margin-top:20px}
+/* 꾸미기 */
+.deco{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.dtools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dtools button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);font-size:14px}
+.dtools button:disabled{opacity:.35}
+.dtools .danger{color:var(--sun)}
+.dpanel{border-radius:20px;background:var(--card);border:1px solid var(--border);padding:10px}
+.dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-height:176px;overflow-y:auto;margin-top:8px}
+.dgrid button{aspect-ratio:1;border-radius:12px;padding:4px;min-height:44px}
+.dgrid button:active{background:var(--sel)}
+.dgrid .i{display:block;width:100%;height:100%}
+.dnote{font-size:12px;color:var(--sub);text-align:center;margin:0}
+/* 도감 */
+.ybar{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 8px}
+.ybar b{font-family:'Gaegu',sans-serif;font-size:26px;font-weight:700;min-width:84px;text-align:center}
+.ychips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.ychips span,.ychips button{padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:12px;min-height:32px;display:inline-flex;align-items:center}
+.ychips .acc{color:var(--acc)}
+.ygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ymc{display:flex;flex-direction:column;align-items:center;padding:8px 4px 10px;border-radius:16px;background:var(--card);border:1px solid var(--border);min-height:150px}
+.ymc.cur{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.ymc:disabled{opacity:.45;cursor:default}
+.ymc .h{align-self:stretch;display:flex;justify-content:space-between;padding:0 6px;font-size:12px;color:var(--sub)}
+.ymc .h em{font-style:normal;color:var(--acc)}
+.ymc .i{width:100%;max-width:110px;aspect-ratio:100/76}
+.ymc b{font-weight:400;font-size:13px;line-height:1.25;text-align:center;margin-top:4px}
+.ymc small{font-size:11px;color:var(--sub)}
+.ysec{font-family:'Gaegu',sans-serif;font-size:24px;font-weight:700;margin:28px 0 10px}
+.ytop{display:flex;align-items:center;gap:10px}
+.ytop .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ytop .t small{font-size:12px;color:var(--sub)}
+.ytop .t b{font-family:'Gaegu',sans-serif;font-size:30px;font-weight:700;line-height:1.05}
+.ytop .t em{font-style:normal;font-size:13px;color:var(--acc)}
+.ytop .i{width:110px;height:84px;flex:none}
+.ystat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ystat span{display:flex;flex-direction:column;align-items:center;padding:8px 0;border-radius:14px;background:var(--card);border:1px solid var(--border);font-size:11px;color:var(--sub)}
+.ystat b{font-weight:400;font-size:20px;color:var(--fg)}
+.yrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.yrow div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}
+.yrow .i{width:60px;height:60px}
+.yrow .i.sm{width:42px;height:42px}
+.ycoll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ycoll div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;background:var(--card);border:1px solid var(--border);font-size:11px;text-align:center;line-height:1.25}
+.ycoll div.no{color:var(--sub)}
+.ycoll .i{width:44px;height:36px;position:relative}
+.ycoll .q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--sub)}
+.ycoll .r{font-size:10px;color:var(--acc)}
+.ylabel{font-size:13px;color:var(--sub);margin:16px 0 8px}
+.yempty{text-align:center;color:var(--sub);font-size:14px;padding:30px 0}
+
+/* 설정 *//* 설정 */
 .set-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--border)}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px}
 .seg button{min-height:38px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--sub)}
@@ -174,14 +254,14 @@ textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
   <div class="wrap">
     <header class="top">
       <span class="logo">몽글별<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4Q50 50 96 50Q50 50 50 96Q50 50 4 50Q50 50 50 4Z"/></svg></span>
-      <button class="icon-btn" id="openSettings" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <span class="hdr-r"><button class="icon-btn" id="openBook" aria-label="나의 별자리 도감"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 6.8l.9 1.9 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2L9.1 9l2-.3z"/></svg></button><button class="icon-btn" id="openSettings" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
     </header>
     <div class="month">
       <button class="icon-btn" id="prevM" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
       <h2 id="monthTitle"></h2>
       <button class="icon-btn" id="nextM" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
-    <p class="count" id="count"></p>
+    <div class="countrow"><p class="count" id="count"></p><button class="constel-btn" id="openConst">✦ 이달의 별자리</button></div>
     <div class="week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="grid" id="grid"></div>
     <div id="todayCard"></div>
@@ -189,6 +269,50 @@ textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
   </div>
   <button class="fab" id="writeToday" aria-label="오늘 일기 쓰기"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
 </main>
+
+<!-- 나의 별자리 도감 -->
+<section class="sheet hidden" id="yearbook" role="dialog" aria-modal="true" aria-labelledby="yTitle">
+  <div class="wrap">
+    <div class="sheet-top">
+      <button class="icon-btn" id="yClose" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h2 id="yTitle">나의 별자리 도감</h2>
+      <span style="width:44px"></span>
+    </div>
+    <div class="ybar">
+      <button class="icon-btn" id="yPrev" aria-label="이전 해"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <b id="yYear"></b>
+      <button class="icon-btn" id="yNext" aria-label="다음 해"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div id="yBody"></div>
+  </div>
+</section>
+
+<!-- 이달의 별자리 -->
+<section class="sheet hidden" id="constel" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="wrap">
+    <div class="sheet-top">
+      <button class="icon-btn" id="cClose" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h2 id="cTitle"></h2>
+      <span style="width:44px"></span>
+    </div>
+    <div id="cBody"></div>
+    <div class="cactions" id="cActions"><button class="ghost" id="cDeco">꾸미기</button><button class="done" id="cSave">이미지로 저장</button></div>
+    <div class="deco hidden" id="decoPanel">
+      <div class="dtools">
+        <button id="dSmall" aria-label="작게">－ 작게</button>
+        <button id="dBig" aria-label="크게">＋ 크게</button>
+        <button id="dRot" aria-label="돌리기">↻ 돌리기</button>
+        <button id="dDel" class="danger" aria-label="떼기">떼기</button>
+      </div>
+      <p class="dnote" id="dNote">아래에서 스티커를 고르면 가운데에 붙어요. 손가락으로 옮길 수 있어요</p>
+      <div class="dpanel">
+        <div class="tabs" id="dTabs"></div>
+        <div class="dgrid" id="dGrid"></div>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:4px"><button class="done" id="dDone">꾸미기 완료</button></div>
+    </div>
+  </div>
+</section>
 
 <!-- 일기 보기 -->
 <section class="sheet hidden" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vDate">
@@ -388,7 +512,7 @@ MOOD_DEF.forEach(([id, n, g, c, e, dots, lines, x = {}], i) => {
   if (drop) s += `<path d="${drop}" fill="#EAF7FF" stroke="#5AAED6" stroke-width="1.4"/>`;
   if (x.m) s += `<path d="M37 57L27 53M63 57L73 53" stroke="#BBA996" stroke-width="1.6" fill="none"/><rect x="37" y="54" width="26" height="15" rx="5" fill="#fff" stroke="#BBA996" stroke-width="1.6"/>`;
   if (x.mark) s += `<path d="${x.mark}" fill="none" style="stroke:var(--line)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  MOODS[id] = { id, n, g, c, inner: s };
+  MOODS[id] = { id, n, g, c, inner: s, innerFixed: s.replaceAll('style="stroke:var(--line)"', 'stroke="#E8E4FF"') };
 });
 
 const dts = (pts) => pts.map(([x, y]) => D(x, y, 3)).join("");
@@ -404,7 +528,7 @@ const WEATHER = {};
   ["rainbow", "무지개", "M18 70A32 32 0 0 1 82 70M28 70A22 22 0 0 1 72 70M38 70A12 12 0 0 1 62 70", [[18, 70], [82, 70], [38, 70], [62, 70]]],
   ["hot", "더움", "M44 26a6 6 0 0 1 12 0V60a10 10 0 1 1 -12 0ZM50 44V64M62 32H68M62 40H68M62 48H68", [[68, 32], [68, 48], [50, 20]]],
   ["cold", "추움", "M50 22V82M24 37L76 67M76 37L24 67M44 28L50 34L56 28M44 76L50 70L56 76", [[50, 22], [50, 82], [24, 37], [76, 67], [76, 37], [24, 67]]]
-].forEach(([id, n, sym, pts]) => (WEATHER[id] = { id, n, svg: lineSVG(sym, pts, "var(--acc)") }));
+].forEach(([id, n, sym, pts]) => (WEATHER[id] = { id, n, sym, pts, svg: lineSVG(sym, pts, "var(--acc)") }));
 
 let flower = "";
 for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * T / 5; flower += ring(+(50 + Math.cos(a) * 15).toFixed(1), +(52 + Math.sin(a) * 15).toFixed(1), 10); }
@@ -492,7 +616,7 @@ const LIFE_CATS = [
 ];
 const LIFE = {};
 LIFE_CATS.forEach(([cat, , items]) => items.forEach(([n, sym, pts]) => {
-  LIFE[n] = { n, cat, svg: lineSVG(sym, pts, `var(--c-${cat})`), svgSm: lineSVG(sym, pts, `var(--c-${cat})`, 4.4) };
+  LIFE[n] = { n, cat, sym, pts, svg: lineSVG(sym, pts, `var(--c-${cat})`), svgSm: lineSVG(sym, pts, `var(--c-${cat})`, 4.4) };
 }));
 
 /* 밤하늘 */
@@ -525,6 +649,7 @@ function demoStore() {
   return {
     async start(onData) { this.onData = onData; onData({ ...mem }); },
     async save(k, v) { mem[k] = { ...clean(v), updatedAt: Date.now() }; persist(); this.onData({ ...mem }); },
+    async saveRaw(k, v) { mem[k] = { ...v, updatedAt: Date.now() }; persist(); this.onData({ ...mem }); },
     async remove(k) { delete mem[k]; persist(); this.onData({ ...mem }); },
     stop() {}
   };
@@ -541,6 +666,7 @@ async function firebaseStore(app, user) {
         (err) => { console.error(err); alert("일기를 불러오지 못했어요. 인터넷 연결이나 Firestore 규칙을 확인해 주세요."); });
     },
     async save(k, v) { await fs.setDoc(fs.doc(col, k), { ...clean(v), updatedAt: fs.serverTimestamp() }); },
+    async saveRaw(k, v) { await fs.setDoc(fs.doc(col, k), { ...v, updatedAt: fs.serverTimestamp() }); },
     async remove(k) { await fs.deleteDoc(fs.doc(col, k)); },
     stop() { if (unsub) unsub(); }
   };
@@ -550,7 +676,7 @@ async function firebaseStore(app, user) {
    4) 화면
    ============================================================ */
 const show = (id, on) => $(id).classList.toggle("hidden", !on);
-const lockScroll = () => { const open = ["viewer", "editor", "settings"].some((id) => !$(id).classList.contains("hidden")); document.body.style.overflow = open ? "hidden" : ""; };
+const lockScroll = () => { const open = ["yearbook", "constel", "viewer", "editor", "settings"].some((id) => !$(id).classList.contains("hidden")); document.body.style.overflow = open ? "hidden" : ""; };
 const WD = ["일", "월", "화", "수", "목", "금", "토"];
 const dateLabel = (k) => { const [y, m, d] = k.split("-").map(Number); return `${m}월 ${d}일 (${WD[new Date(y, m - 1, d).getDay()]})`; };
 const validEntry = (e) => e && MOODS[e.mood];
@@ -623,6 +749,403 @@ function openViewer(k) {
   show("viewer", true); $("viewer").scrollTop = 0; lockScroll();
 }
 function closeViewer() { state.viewKey = null; show("viewer", false); lockScroll(); }
+
+/* ============================================================
+   이달의 별자리 (20종) — 기분·일상·날씨 숫자로 정해져요
+   ============================================================ */
+const GROUP_I = { "좋음": 0, "보통": 1, "힘듦": 2 };
+const rotP = (pts, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return pts.map(([x, y]) => [0.5 + (x - 0.5) * c - (y - 0.5) * s, 0.5 + (x - 0.5) * s + (y - 0.5) * c]); };
+const arcP = (cx, cy, r, n, a0, a1, ry = r) => { const o = []; for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; o.push([+(cx + Math.cos(a) * r).toFixed(3), +(cy + Math.sin(a) * ry).toFixed(3)]); } return o; };
+const LEAF = [[0.5, 0.5], [0.42, 0.36], [0.43, 0.2], [0.5, 0.26], [0.57, 0.2], [0.58, 0.36], [0.5, 0.5]];
+const SPIRAL = []; for (let i = 0; i <= 16; i++) { const t = i / 16, a = -Math.PI / 2 + t * Math.PI * 3.2, r = 0.04 + t * 0.26; SPIRAL.push([0.42 + Math.cos(a) * r * 0.95, 0.44 + Math.sin(a) * r]); }
+const SUNP = []; for (let i = 0; i <= 16; i++) { const a = (-90 + i * 22.5) * Math.PI / 180, r = i % 2 ? 0.2 : 0.31; SUNP.push([0.5 + Math.cos(a) * r, 0.38 + Math.sin(a) * r]); }
+const SHAPES = {
+  baby: [[[0.22, 0.66], [0.5, 0.3], [0.78, 0.6]]],
+  polaris: [[[0.9, 0.12], [0.74, 0.22], [0.6, 0.34], [0.48, 0.48], [0.52, 0.76], [0.22, 0.82], [0.18, 0.56], [0.48, 0.48]]],
+  rainbow: [arcP(0.5, 0.86, 0.44, 10, 180, 360), arcP(0.5, 0.86, 0.31, 8, 180, 360), arcP(0.5, 0.86, 0.18, 6, 180, 360)],
+  orion: [[[0.5, 0.04], [0.28, 0.2], [0.42, 0.48], [0.5, 0.5], [0.58, 0.52], [0.72, 0.22], [0.5, 0.04]], [[0.42, 0.48], [0.3, 0.9]], [[0.58, 0.52], [0.72, 0.92]]],
+  umbrella: [[[0.08, 0.5], [0.2, 0.28], [0.38, 0.15], [0.5, 0.12], [0.62, 0.15], [0.8, 0.28], [0.92, 0.5], [0.71, 0.44], [0.5, 0.5], [0.29, 0.44], [0.08, 0.5]], [[0.5, 0.5], [0.5, 0.86], [0.42, 0.93], [0.35, 0.86]]],
+  clover: [rotP(LEAF, 45), rotP(LEAF, 315), rotP(LEAF, 135), rotP(LEAF, 225), [[0.5, 0.5], [0.52, 0.76], [0.6, 0.97]]],
+  cassiopeia: [[[0.04, 0.3], [0.26, 0.74], [0.48, 0.42], [0.7, 0.8], [0.96, 0.26]]],
+  cake: [[[0.12, 0.52], [0.88, 0.52], [0.88, 0.9], [0.12, 0.9], [0.12, 0.52]], [[0.12, 0.7], [0.88, 0.7]], [[0.5, 0.52], [0.5, 0.28]], [[0.5, 0.22], [0.45, 0.13], [0.5, 0.03], [0.55, 0.13], [0.5, 0.22]]],
+  suitcase: [[[0.12, 0.36], [0.88, 0.36], [0.88, 0.88], [0.12, 0.88], [0.12, 0.36]], [[0.38, 0.36], [0.38, 0.2], [0.62, 0.2], [0.62, 0.36]], [[0.32, 0.36], [0.32, 0.88]], [[0.68, 0.36], [0.68, 0.88]]],
+  heart: [[[0.5, 0.32], [0.36, 0.14], [0.16, 0.18], [0.1, 0.38], [0.24, 0.6], [0.5, 0.88], [0.76, 0.6], [0.9, 0.38], [0.84, 0.18], [0.64, 0.14], [0.5, 0.32]]],
+  snail: [SPIRAL, [[0.08, 0.8], [0.88, 0.8], [0.92, 0.6], [0.86, 0.42]], [[0.92, 0.6], [0.99, 0.44]]],
+  cygnus: [[[0.5, 0.04], [0.5, 0.4], [0.5, 0.68], [0.5, 0.96]], [[0.06, 0.26], [0.28, 0.35], [0.5, 0.4], [0.72, 0.47], [0.94, 0.58]]],
+  leo: [[[0.18, 0.36], [0.22, 0.16], [0.38, 0.1], [0.48, 0.26], [0.4, 0.42], [0.42, 0.62]], [[0.48, 0.26], [0.76, 0.4], [0.92, 0.64], [0.7, 0.68], [0.42, 0.62]]],
+  pleiades: [[[0.28, 0.3], [0.45, 0.2], [0.64, 0.28], [0.56, 0.46], [0.38, 0.56], [0.28, 0.3]], [[0.56, 0.46], [0.76, 0.58], [0.54, 0.76], [0.38, 0.56]]],
+  coffee: [[[0.18, 0.38], [0.22, 0.82], [0.64, 0.82], [0.68, 0.38], [0.18, 0.38]], [[0.68, 0.46], [0.86, 0.5], [0.84, 0.66], [0.66, 0.68]], [[0.36, 0.28], [0.32, 0.14]], [[0.5, 0.28], [0.54, 0.1]]],
+  book: [[[0.5, 0.26], [0.28, 0.18], [0.06, 0.24], [0.06, 0.8], [0.28, 0.74], [0.5, 0.82], [0.72, 0.74], [0.94, 0.8], [0.94, 0.24], [0.72, 0.18], [0.5, 0.26], [0.5, 0.82]]],
+  house: [[[0.1, 0.5], [0.5, 0.14], [0.9, 0.5]], [[0.22, 0.42], [0.22, 0.9], [0.78, 0.9], [0.78, 0.42]], [[0.42, 0.9], [0.42, 0.66], [0.58, 0.66], [0.58, 0.9]]],
+  snowman: [arcP(0.5, 0.27, 0.17, 10, -90, 270), arcP(0.5, 0.68, 0.27, 14, -90, 270), [[0.26, 0.6], [0.06, 0.46]], [[0.74, 0.6], [0.94, 0.46]]],
+  sunflower: [SUNP, arcP(0.5, 0.38, 0.1, 8, -90, 270), [[0.5, 0.69], [0.5, 0.98]], [[0.5, 0.84], [0.7, 0.74]]],
+  dipper: [[[0.04, 0.2], [0.2, 0.27], [0.36, 0.35], [0.5, 0.45], [0.56, 0.72], [0.84, 0.78], [0.9, 0.5], [0.5, 0.45]]]
+};
+// [id, 이름, 실제 별자리?, 등급, 메시지]
+const CONSTS = [
+  ["polaris", "북극성", 1, "전설", "한 번도 꺼지지 않은 별"],
+  ["rainbow", "무지개자리", 0, "희귀", "비 온 뒤 무지개가 뜬 달"],
+  ["orion", "오리온자리", 1, "희귀", "힘든 시간을 이겨낸 달"],
+  ["clover", "네잎클로버자리", 0, "희귀", "행운이 가득했던 달"],
+  ["baby", "아기별자리", 0, "", "이제 막 반짝이기 시작한 달"],
+  ["umbrella", "우산자리", 0, "", "비가 잦았지만 우산을 폈던 달"],
+  ["cassiopeia", "카시오페이아자리", 1, "", "W처럼 오르락내리락 출렁인 달"],
+  ["cake", "케이크자리", 0, "", "축하할 일이 있었던 달"],
+  ["suitcase", "여행가방자리", 0, "", "멀리 떠나 반짝인 달"],
+  ["heart", "하트자리", 0, "", "마음이 따뜻했던 달"],
+  ["snail", "달팽이자리", 0, "", "천천히 쉬어 가도 괜찮았던 달"],
+  ["cygnus", "백조자리", 1, "", "고요하게 날아간 달"],
+  ["leo", "사자자리", 1, "", "용기 내서 앞으로 나아간 달"],
+  ["pleiades", "플레이아데스", 1, "", "좀생이별처럼 함께여서 빛난 달"],
+  ["coffee", "커피잔자리", 0, "", "커피 향으로 버틴 달"],
+  ["book", "책자리", 0, "", "차곡차곡 배운 달"],
+  ["house", "집자리", 0, "", "집에서 포근하게 충전한 달"],
+  ["snowman", "눈사람자리", 0, "", "하얗게 반짝인 겨울 달"],
+  ["sunflower", "해바라기자리", 0, "", "햇살 가득한 달"],
+  ["dipper", "북두칠성", 1, "", "하루하루 차곡차곡 길을 밝힌 달"]
+];
+const CONST = {}; CONSTS.forEach(([id, name, real, rare, msg]) => (CONST[id] = { id, name, real, rare, msg }));
+
+function monthStats(y, m) {
+  const pre = `${y}-${pad(m + 1)}-`;
+  const days = new Date(y, m + 1, 0).getDate();
+  const now = new Date();
+  const isCur = now.getFullYear() === y && now.getMonth() === m;
+  const isFuture = new Date(y, m, 1) > now;
+  const lastDay = isCur ? now.getDate() : days;
+  const keys = Object.keys(state.entries).filter((k) => k.length === 10 && k.startsWith(pre) && validEntry(state.entries[k])).sort();
+  const n = keys.length, cnt = {}, life = {}, wth = {}, groups = [0, 0, 0], seq = [];
+  let top = null;
+  keys.forEach((k) => {
+    const e = state.entries[k], id = e.mood, gi = GROUP_I[MOODS[id].g];
+    cnt[id] = (cnt[id] || 0) + 1;
+    if (!top || cnt[id] >= cnt[top]) top = id;
+    groups[gi]++; seq.push([+k.slice(8), gi]);
+    (e.life || []).forEach((x) => { if (LIFE[x]) life[x] = (life[x] || 0) + 1; });
+    if (e.weather && WEATHER[e.weather]) wth[e.weather] = (wth[e.weather] || 0) + 1;
+  });
+  let swings = 0, rainbow = 0;
+  for (let i = 1; i < seq.length; i++) {
+    if (seq[i][1] !== seq[i - 1][1]) swings++;
+    if (seq[i - 1][1] === 2 && seq[i][1] === 0 && seq[i][0] - seq[i - 1][0] === 1) rainbow++;
+  }
+  const half = seq.filter(([d]) => d <= days / 2), last10 = seq.filter(([d]) => d > days - 10);
+  return {
+    y, m, days, lastDay, isCur, isFuture, keys, n, cnt, top, groups, life, wth, swings, rainbow,
+    good: n ? groups[0] / n : 0, hard: n ? groups[2] / n : 0, swingR: n > 1 ? swings / (n - 1) : 0,
+    halfHard: half.length >= 3 ? half.filter((g) => g[1] === 2).length / half.length : 0,
+    lastGood: last10.length >= 3 ? last10.filter((g) => g[1] === 0).length / last10.length : 0,
+    share: (ids) => (n ? ids.reduce((a, id) => a + (cnt[id] || 0), 0) / n : 0),
+    lsum: (names) => names.reduce((a, x) => a + (life[x] || 0), 0)
+  };
+}
+const pct = (v) => Math.round(v * 100) + "%";
+const RULES = [
+  ["baby", (s) => s.n < 5, (s) => `이번 달 기록이 ${s.n}일이에요. 5일부터 다른 별자리가 될 수 있어요`],
+  ["polaris", (s) => s.lastDay >= 7 && s.n >= s.lastDay, (s) => `${s.lastDay}일 동안 하루도 빠짐없이 기록했어요`],
+  ["rainbow", (s) => s.rainbow >= 4, (s) => `힘든 날 바로 다음 날 좋은 날이 온 게 ${s.rainbow}번이에요`],
+  ["orion", (s) => s.halfHard >= 0.5 && s.lastGood > 0.5, (s) => `앞 절반은 힘든 날이 ${pct(s.halfHard)}였는데, 마지막 열흘은 좋은 날이 ${pct(s.lastGood)}예요`],
+  ["umbrella", (s) => s.hard >= 0.5, (s) => `힘든 날이 ${pct(s.hard)}예요`],
+  ["clover", (s) => s.good >= 0.7, (s) => `좋은 날이 ${pct(s.good)}예요`],
+  ["cake", (s) => s.lsum(["생일", "기념일"]) >= 1 || s.lsum(["선물"]) >= 2, (s) => `생일·기념일·선물이 ${s.lsum(["생일", "기념일", "선물"])}번 있었어요`],
+  ["suitcase", (s) => s.lsum(["여행", "비행기", "바다", "산"]) >= 4, (s) => `여행·나들이 기록이 ${s.lsum(["여행", "비행기", "바다", "산"])}번이에요`],
+  ["heart", (s) => s.share(["love", "flutter", "grateful"]) >= 0.3, (s) => `사랑·설렘·감사가 ${pct(s.share(["love", "flutter", "grateful"]))}예요`],
+  ["snail", (s) => s.share(["tired", "sleepy", "drained", "lazy"]) >= 0.3, (s) => `피곤·졸림·지침·귀찮음이 ${pct(s.share(["tired", "sleepy", "drained", "lazy"]))}예요`],
+  ["cygnus", (s) => s.share(["calm", "relieved", "cozy", "content"]) >= 0.3, (s) => `평온·홀가분·포근·만족이 ${pct(s.share(["calm", "relieved", "cozy", "content"]))}예요`],
+  ["leo", (s) => s.share(["confident", "proud", "excited", "hopeful"]) >= 0.3, (s) => `자신감·뿌듯·신남·기대가 ${pct(s.share(["confident", "proud", "excited", "hopeful"]))}예요`],
+  ["pleiades", (s) => s.lsum(["가족", "아이", "친구", "데이트", "동료"]) >= 12, (s) => `함께한 사람 기록이 ${s.lsum(["가족", "아이", "친구", "데이트", "동료"])}번이에요`],
+  ["coffee", (s) => s.lsum(["커피", "라떼", "카페"]) >= 10, (s) => `커피·라떼·카페가 ${s.lsum(["커피", "라떼", "카페"])}번이에요`],
+  ["book", (s) => s.lsum(["독서", "공부"]) >= 8, (s) => `독서·공부가 ${s.lsum(["독서", "공부"])}번이에요`],
+  ["house", (s) => s.lsum(["집", "꿀잠", "청소", "요리"]) >= 10, (s) => `집·꿀잠·청소·요리가 ${s.lsum(["집", "꿀잠", "청소", "요리"])}번이에요`],
+  ["snowman", (s) => (s.wth.snow || 0) + (s.wth.cold || 0) >= 5, (s) => `눈 오거나 추운 날이 ${(s.wth.snow || 0) + (s.wth.cold || 0)}번이에요`],
+  ["sunflower", (s) => (s.wth.sunny || 0) >= 10 && s.good >= 0.5, (s) => `맑은 날 ${s.wth.sunny}번, 좋은 날이 ${pct(s.good)}예요`],
+  ["cassiopeia", (s) => s.swingR >= 0.6, (s) => `좋음·보통·힘듦이 바뀐 날이 ${pct(s.swingR)}예요. 오르락내리락 출렁였어요`],
+  ["dipper", () => true, (s) => `${s.n}일 동안 차곡차곡 기록했어요. 다른 별자리 조건엔 아직 닿지 않았어요`]
+];
+function pickConst(st) { for (const [id, test, why] of RULES) if (test(st)) return { id, why: why(st) }; }
+
+function shapeGeo(id, bx, by, bw, bh) {
+  const X = (x) => bx + x * bw, Y = (y) => by + y * bh;
+  const segs = []; let total = 0;
+  SHAPES[id].forEach((st) => { for (let i = 1; i < st.length; i++) { const a = [X(st[i - 1][0]), Y(st[i - 1][1])], b = [X(st[i][0]), Y(st[i][1])]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); segs.push({ a, b, len, start: total }); total += len; } });
+  const at = (t) => { const d = Math.max(0, Math.min(1, t)) * total; const g = segs.find((q) => d <= q.start + q.len) || segs[segs.length - 1]; const f = g.len ? (d - g.start) / g.len : 0; return [+(g.a[0] + (g.b[0] - g.a[0]) * f).toFixed(1), +(g.a[1] + (g.b[1] - g.a[1]) * f).toFixed(1)]; };
+  const guide = SHAPES[id].map((st) => st.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join("")).join("");
+  const litTo = (frac) => { let o = ""; const stop = frac * total; segs.forEach((g) => { if (g.start >= stop) return; const f = Math.min(1, (stop - g.start) / g.len); o += `M${g.a[0].toFixed(1)} ${g.a[1].toFixed(1)}L${(g.a[0] + (g.b[0] - g.a[0]) * f).toFixed(1)} ${(g.a[1] + (g.b[1] - g.a[1]) * f).toFixed(1)}`; }); return o || "M0 0"; };
+  const verts = (r) => SHAPES[id].flat().map(([x, y]) => D(X(x), Y(y), r)).join("");
+  return { at, guide, litTo, verts };
+}
+const progressOf = (st) => (st.isCur ? st.lastDay / st.days : 1);
+
+/* 작은 별자리 그림 (도감 카드용, 테마 색) */
+function miniConstSVG(id, st, w = 100, h = 76) {
+  const g = shapeGeo(id, 8, 6, w - 16, h - 12);
+  let stars = "";
+  if (st) st.keys.forEach((k) => { const [x, y] = g.at((+k.slice(8) - 0.5) / st.days); stars += `<path d="${st4(x, y, 3.2)}" fill="${MOODS[state.entries[k].mood].c}"/>`; });
+  const frac = st ? progressOf(st) : 1;
+  return `<svg class="stk" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${g.guide}" fill="none" style="stroke:var(--line)" stroke-opacity=".22" stroke-width=".9" stroke-dasharray="1.5 3" stroke-linecap="round"/><path d="${g.litTo(frac)}" fill="none" style="stroke:var(--acc)" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>${stars}</svg>`;
+}
+function outlineConstSVG(id, lit) {
+  const g = shapeGeo(id, 4, 4, 36, 28);
+  return `<svg class="stk" viewBox="0 0 44 36" aria-hidden="true"><path d="${g.guide}" fill="none" style="stroke:${lit ? "var(--acc)" : "var(--line)"}" stroke-opacity="${lit ? 0.9 : 0.25}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"${lit ? "" : ' stroke-dasharray="1.5 2.5"'}/></svg>`;
+}
+
+/* 스티커 (꾸미기) */
+const DARK_CAT = { food: "#FFD27A", day: "#9EE0B4", people: "#FFAFC5", place: "#9FCBFF", season: "#C9B5FF", heart: "#FFF1A8" };
+const STAR_COLORS = { y: "#FFF1A8", p: "#F4A7BB", b: "#9FCBFF", g: "#9BD98A", w: "#FFFFFF", o: "#FDBA5C" };
+const lineInner = (sym, pts, dc) => `<path d="${sym}" fill="none" stroke="#E8E4FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${dts(pts)}" fill="${dc}"/>`;
+function stickerInner(it) {
+  if (it.t === "m") return MOODS[it.id] ? MOODS[it.id].innerFixed : "";
+  if (it.t === "l") { const L0 = LIFE[it.id]; return L0 ? lineInner(L0.sym, L0.pts, DARK_CAT[L0.cat]) : ""; }
+  if (it.t === "w") { const W0 = WEATHER[it.id]; return W0 ? lineInner(W0.sym, W0.pts, "#FFF1A8") : ""; }
+  if (it.t === "s") return `<path d="${st4(50, 50, 40)}" fill="${STAR_COLORS[it.id] || "#FFF1A8"}"/>`;
+  return "";
+}
+const okItem = (it) => it && ["m", "l", "w", "s"].includes(it.t) && typeof it.id === "string" && [it.x, it.y, it.s, it.r].every(Number.isFinite);
+const decoKey = (y, m) => `deco-${y}-${pad(m + 1)}`;
+const loadDeco = (y, m) => { const d = state.entries[decoKey(y, m)]; return d && Array.isArray(d.items) ? JSON.parse(JSON.stringify(d.items)).filter(okItem).slice(0, 40) : []; };
+const decoTf = (it) => `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) rotate(${it.r}) scale(${(it.s * 0.6).toFixed(3)})`;
+
+/* 큰 별자리 카드 (항상 밤하늘, 이미지 저장용) */
+function constCardSVG(st, pick, deco, opt = {}) {
+  const W = 340, H = 430, c = CONST[pick.id];
+  const g = shapeGeo(pick.id, 55, 116, 230, 230);
+  let s = st.y * 100 + st.m + 7; const rand = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  let bg = "", tw = "";
+  for (let i = 0; i < 70; i++) bg += D(rand() * W, rand() * H, +(0.4 + rand() * 0.8).toFixed(1));
+  for (let i = 0; i < 5; i++) tw += st4(Math.round(rand() * W), Math.round(rand() * H), 2 + Math.round(rand() * 2));
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="-apple-system, 'Apple SD Gothic Neo', 'Gowun Dodum', sans-serif">`
+    + `<rect width="${W}" height="${H}" rx="24" fill="#191B36"/><path d="${bg}" fill="#FFFFFF" opacity=".3"/><path d="${tw}" fill="#FFF1A8" opacity=".35"/>`
+    + `<text x="24" y="36" font-size="12" fill="#B9B8D6">${st.y}년 ${st.m + 1}월 · 별 ${st.n}개${st.isCur ? " · 채우는 중" : ""}</text>`
+    + (c.rare ? `<text x="316" y="36" font-size="12" fill="#FFF1A8" text-anchor="end">✦ ${c.rare}</text>` : "")
+    + `<text x="24" y="66" font-size="25" font-weight="700" fill="#F4F1FF">${esc(c.name)}</text>`
+    + `<text x="24" y="90" font-size="13" fill="#FFF1A8">“${esc(c.msg)}”</text>`
+    + `<path d="${g.guide}" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round"/>`
+    + `<path d="${g.litTo(progressOf(st))}" fill="none" stroke="#FFF1A8" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="${g.verts(1.6)}" fill="#FFFFFF" opacity=".45"/>`;
+  st.keys.forEach((k) => {
+    const e = state.entries[k], mo = MOODS[e.mood], d = +k.slice(8), big = e.mood === st.top;
+    const [x, y] = g.at((d - 0.5) / st.days);
+    o += `<g class="cs" data-k="${k}"${opt.interactive ? ` role="button" tabindex="0" aria-label="${st.m + 1}월 ${d}일, ${mo.n}"` : ""}>`
+      + `<circle class="hit" cx="${x}" cy="${y}" r="14" fill="#000" fill-opacity="0"/>`
+      + `<circle cx="${x}" cy="${y}" r="${big ? 11 : 8}" fill="${mo.c}" opacity=".24"/>`
+      + `<path d="${st4(x, y, big ? 9 : 7)}" fill="${mo.c}"/><circle cx="${x}" cy="${y}" r="1.3" fill="#FFFFFF"/></g>`;
+  });
+  (deco || []).forEach((it, i) => {
+    const sel = opt.edit && i === opt.sel;
+    o += `<g class="dk" data-i="${i}" transform="${decoTf(it)}"><rect x="-50" y="-50" width="100" height="100" fill="#000" fill-opacity="0"/>`
+      + (sel ? `<rect x="-56" y="-56" width="112" height="112" rx="14" fill="none" stroke="#FFF1A8" stroke-width="${(1.6 / (it.s * 0.6)).toFixed(2)}" stroke-dasharray="6 5"/>` : "")
+      + `<g transform="translate(-50 -50)">${stickerInner(it)}</g></g>`;
+  });
+  o += `<text x="24" y="${H - 20}" font-size="11" fill="#8F8DB3">${c.real ? "실제 별자리" : "상상 별자리"}</text>`
+    + `<text x="${W - 22}" y="${H - 20}" font-size="12" fill="#FFF1A8" text-anchor="end">몽글별 ✦</text></svg>`;
+  return o;
+}
+
+/* 이달의 별자리 화면 */
+function openConstellation(y, m) {
+  state.cy = y; state.cm = m; state.editing = false; state.sel = -1;
+  state.deco = loadDeco(y, m);
+  renderConstellation();
+  show("constel", true); $("constel").scrollTop = 0; lockScroll();
+}
+function renderConstellation() {
+  const st = monthStats(state.cy, state.cm);
+  $("cTitle").textContent = `${state.cy !== new Date().getFullYear() ? state.cy + "년 " : ""}${state.cm + 1}월의 별자리`;
+  if (!st.n) {
+    $("cBody").innerHTML = `<div class="card empty" style="margin-top:16px">이 달엔 아직 별이 없어요 ✦<br>일기를 쓰면 별이 떠서 별자리가 이어져요</div>`;
+    show("cActions", false); show("decoPanel", false); return;
+  }
+  if (!state.editing) state.deco = loadDeco(state.cy, state.cm);
+  const pick = pickConst(st);
+  state.cStats = st; state.cPick = pick;
+  let html = `<div class="cwrap${state.editing ? " editing" : ""}" id="cWrap">${constCardSVG(st, pick, state.deco, { interactive: !state.editing, edit: state.editing, sel: state.sel })}</div>`;
+  if (!state.editing) {
+    const lifeTop = Object.entries(st.life).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    html += `<p class="chint">별을 누르면 그날 일기를 볼 수 있어요</p><div class="cstats">
+      <div class="cstat"><small>왜 ${esc(CONST[pick.id].name)}일까?</small><p class="why">${esc(pick.why)}</p></div>
+      <div class="cstat"><small>가장 많이 빛난 기분</small><div class="ctop"><span class="m">${moodSVG(st.top)}</span><span><b>${MOODS[st.top].n}</b><br><em>${st.cnt[st.top]}번 반짝였어요</em></span></div></div>
+      <div class="cstat"><small>이달의 기분 흐름</small><div class="cdist">${["좋음", "보통", "힘듦"].map((gname, i) => `<span><b>${st.groups[i]}</b>${gname}</span>`).join("")}</div></div>
+      ${lifeTop.length ? `<div class="cstat"><small>가장 많이 한 일</small><div class="clife">${lifeTop.map(([n, c]) => `<div><span class="i">${LIFE[n].svg}</span>${esc(n)} ${c}번</div>`).join("")}</div></div>` : ""}
+    </div>`;
+  }
+  $("cBody").innerHTML = html;
+  const svg = $("cWrap").querySelector("svg");
+  if (!state.editing) {
+    svg.querySelectorAll(".cs").forEach((gEl) => {
+      gEl.addEventListener("click", () => openViewer(gEl.dataset.k));
+      gEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(gEl.dataset.k); } });
+    });
+  } else {
+    svg.addEventListener("pointerdown", decoPointerDown);
+  }
+  show("cActions", !state.editing); show("decoPanel", state.editing);
+  if (state.editing) syncDecoTools();
+}
+async function closeConstellation() {
+  if (state.editing) await finishDeco();
+  show("constel", false); lockScroll();
+  if (!$("yearbook").classList.contains("hidden")) renderYearbook(true);
+}
+async function saveConstellation() {
+  try {
+    const svgText = constCardSVG(state.cStats, state.cPick, state.deco, {});
+    const url = URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" }));
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    const cv = document.createElement("canvas"); cv.width = 1020; cv.height = 1290;
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+    const name = `mongle-star-${state.cy}-${pad(state.cm + 1)}.png`;
+    const file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  } catch (e) { console.error(e); alert("이미지를 만들지 못했어요. 다시 시도해 주세요."); }
+}
+
+/* 꾸미기 */
+const DECO_TABS = [["m", "몽글이"], ["l", "일상"], ["w", "날씨"], ["s", "별"]];
+let drag = null;
+function svgPoint(svg, e) { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function decoPointerDown(e) {
+  const svg = e.currentTarget, gEl = e.target.closest(".dk");
+  if (!gEl) { if (state.sel !== -1) { state.sel = -1; renderConstellation(); } return; }
+  e.preventDefault();
+  const i = +gEl.dataset.i, it = state.deco[i], p = svgPoint(svg, e);
+  drag = { i, dx: it.x - p.x, dy: it.y - p.y };
+  state.sel = i; // 손가락을 뗄 때 다시 그려요 (드래그 중에 그리면 iPhone에서 끌기가 끊겨요)
+}
+function decoPointerMove(e) {
+  if (!drag || !state.editing) return;
+  const svg = $("cWrap") && $("cWrap").querySelector("svg"); if (!svg) return;
+  const it = state.deco[drag.i]; if (!it) return;
+  const p = svgPoint(svg, e);
+  it.x = Math.max(0, Math.min(340, p.x + drag.dx)); it.y = Math.max(0, Math.min(430, p.y + drag.dy));
+  const gEl = svg.querySelector(`.dk[data-i="${drag.i}"]`); if (gEl) gEl.setAttribute("transform", decoTf(it));
+}
+function syncDecoTools() {
+  const has = state.sel >= 0 && state.deco[state.sel];
+  ["dSmall", "dBig", "dRot", "dDel"].forEach((id) => ($(id).disabled = !has));
+  $("dNote").textContent = has ? "손가락으로 끌어서 옮겨요. 빈 곳을 누르면 선택이 풀려요" : "아래에서 스티커를 고르면 가운데에 붙어요";
+  document.querySelectorAll("#dTabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === state.dTab)));
+  const list = state.dTab === "m" ? Object.values(MOODS).map((x) => ({ id: x.id, n: x.n, svg: moodSVG(x.id) }))
+    : state.dTab === "l" ? Object.values(LIFE).map((x) => ({ id: x.n, n: x.n, svg: x.svg }))
+    : state.dTab === "w" ? Object.values(WEATHER).map((x) => ({ id: x.id, n: x.n, svg: x.svg }))
+    : Object.entries(STAR_COLORS).map(([id, col]) => ({ id, n: "별", svg: `<svg class="stk" viewBox="0 0 100 100" aria-hidden="true"><path d="${st4(50, 50, 40)}" fill="${col}"/></svg>` }));
+  $("dGrid").innerHTML = list.map((x) => `<button data-id="${esc(x.id)}" aria-label="${esc(x.n)} 붙이기"><span class="i">${x.svg}</span></button>`).join("");
+}
+async function finishDeco() {
+  state.editing = false; state.sel = -1;
+  try { await state.store.saveRaw(decoKey(state.cy, state.cm), { items: state.deco }); }
+  catch (e) { console.error(e); alert("꾸민 내용을 저장하지 못했어요. 다시 시도해 주세요."); }
+}
+function wireDeco() {
+  state.dTab = "m";
+  $("dTabs").innerHTML = DECO_TABS.map(([t, n]) => `<button data-t="${t}" aria-pressed="false">${n}</button>`).join("");
+  $("dTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; state.dTab = b.dataset.t; syncDecoTools(); });
+  $("dGrid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-id]"); if (!b) return;
+    if (state.deco.length >= 40) { $("dNote").textContent = "스티커는 한 페이지에 40개까지 붙일 수 있어요"; return; }
+    const n = state.deco.length;
+    state.deco.push({ t: state.dTab, id: b.dataset.id, x: 170 + ((n % 5) - 2) * 12, y: 230 + ((n % 3) - 1) * 12, s: state.dTab === "m" ? 1 : 0.8, r: 0 });
+    state.sel = state.deco.length - 1; renderConstellation();
+  });
+  const adj = (fn) => () => { const it = state.deco[state.sel]; if (!it) return; fn(it); renderConstellation(); };
+  $("dSmall").onclick = adj((it) => (it.s = Math.max(0.4, +(it.s - 0.15).toFixed(2))));
+  $("dBig").onclick = adj((it) => (it.s = Math.min(3, +(it.s + 0.15).toFixed(2))));
+  $("dRot").onclick = adj((it) => (it.r = (it.r + 15) % 360));
+  $("dDel").onclick = () => { if (state.sel < 0) return; state.deco.splice(state.sel, 1); state.sel = -1; renderConstellation(); };
+  $("cDeco").onclick = () => { state.editing = true; state.sel = -1; renderConstellation(); };
+  $("dDone").onclick = async () => { await finishDeco(); renderConstellation(); };
+  window.addEventListener("pointermove", decoPointerMove);
+  const endDrag = () => { if (!drag) return; drag = null; if (state.editing) renderConstellation(); };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+}
+
+/* ============================================================
+   나의 별자리 도감 (1년)
+   ============================================================ */
+function allCollected() {
+  const months = new Set(Object.keys(state.entries).filter((k) => k.length === 10 && validEntry(state.entries[k])).map((k) => k.slice(0, 7)));
+  const got = new Set();
+  months.forEach((ym) => { const st = monthStats(+ym.slice(0, 4), +ym.slice(5, 7) - 1); if (st.n) got.add(pickConst(st).id); });
+  return got;
+}
+function longestStreak(y) {
+  const ks = Object.keys(state.entries).filter((k) => k.length === 10 && k.startsWith(y + "-") && validEntry(state.entries[k])).sort();
+  let best = 0, cur = 0, prev = null;
+  ks.forEach((k) => { const t = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8)).getTime(); cur = prev !== null && Math.round((t - prev) / 86400000) === 1 ? cur + 1 : 1; best = Math.max(best, cur); prev = t; });
+  return best;
+}
+function openYearbook(y) { state.yy = y || new Date().getFullYear(); renderYearbook(); show("yearbook", true); $("yearbook").scrollTop = 0; lockScroll(); }
+function closeYearbook() { show("yearbook", false); lockScroll(); }
+let reviewTimer = null;
+function renderYearbook(keepText) {
+  const y = state.yy, now = new Date();
+  $("yYear").textContent = `${y}`;
+  $("yNext").disabled = y >= now.getFullYear();
+  const months = [];
+  for (let m = 0; m < 12; m++) { const st = monthStats(y, m); months.push({ m, st, pick: st.n ? pickConst(st) : null }); }
+  const total = months.reduce((a, x) => a + x.st.n, 0);
+  const got = allCollected();
+  let html = `<div class="ychips"><span>별 ${total}개</span><span class="acc">모은 별자리 ${got.size} / ${CONSTS.length}</span>${total ? '<button id="yGoReview">올해 돌아보기 ›</button>' : ""}</div><div class="ygrid">`;
+  months.forEach(({ m, st, pick }) => {
+    const cur = st.isCur, can = st.n > 0;
+    html += `<button class="ymc${cur ? " cur" : ""}" data-m="${m}" ${can ? "" : "disabled"} aria-label="${m + 1}월${pick ? ", " + CONST[pick.id].name : ""}">
+      <span class="h"><span>${m + 1}월</span><em>${cur ? "진행 중" : pick && CONST[pick.id].rare ? "✦" : ""}</em></span>
+      <span class="i">${pick ? miniConstSVG(pick.id, st) : `<svg class="stk" viewBox="0 0 100 76" aria-hidden="true"><path d="${st4(50, 38, 8)}" style="fill:var(--line)" opacity=".15"/></svg>`}</span>
+      <b>${pick ? esc(CONST[pick.id].name) : st.isFuture ? "다가올 달" : "별 없음"}</b><small>${can ? `별 ${st.n}개` : ""}</small></button>`;
+  });
+  html += `</div>`;
+  if (!total) {
+    html += `<p class="yempty">${y}년엔 아직 띄운 별이 없어요 ✦</p>`;
+  } else {
+    const freq = {}, stars = {};
+    months.forEach(({ st, pick }) => { if (!pick) return; freq[pick.id] = (freq[pick.id] || 0) + 1; stars[pick.id] = Math.max(stars[pick.id] || 0, st.n); });
+    const ytop = Object.keys(freq).sort((a, b) => freq[b] - freq[a] || stars[b] - stars[a])[0];
+    const topMonth = months.filter((x) => x.pick && x.pick.id === ytop).sort((a, b) => b.st.n - a.st.n)[0];
+    const topNote = freq[ytop] > 1 ? `${freq[ytop]}번 떴어요` : `별이 가장 많았던 ${topMonth.m + 1}월의 별자리`;
+    const cnt = {}, life = {};
+    months.forEach(({ st }) => { Object.entries(st.cnt).forEach(([k, v]) => (cnt[k] = (cnt[k] || 0) + v)); Object.entries(st.life).forEach(([k, v]) => (life[k] = (life[k] || 0) + v)); });
+    const topM = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const topL = Object.entries(life).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    html += `<h3 class="ysec" id="yReviewSec">${y} 돌아보기</h3>
+      <div class="cstat"><div class="ytop"><div class="t"><small>올해의 별자리</small><b style="font-size:${CONST[ytop].name.length > 6 ? 24 : 30}px">${esc(CONST[ytop].name)}</b><em>${topNote}<br>“${esc(CONST[ytop].msg)}”</em></div><span class="i">${miniConstSVG(ytop, topMonth.st, 110, 84)}</span></div></div>
+      <div class="ystat" style="margin-top:10px"><span><b>${total}</b>띄운 별</span><span><b>${longestStreak(y)}일</b>최장 연속 기록</span><span><b style="color:var(--acc)">${got.size} / ${CONSTS.length}</b>모은 별자리</span></div>
+      <p class="ylabel">가장 많이 빛난 기분</p><div class="yrow">${topM.map(([id, c]) => `<div><span class="i">${moodSVG(id)}</span>${MOODS[id].n} ${c}번</div>`).join("")}</div>
+      ${topL.length ? `<p class="ylabel">가장 많이 한 일</p><div class="yrow">${topL.map(([n, c]) => `<div><span class="i sm">${LIFE[n].svg}</span>${esc(n)} ${c}번</div>`).join("")}</div>` : ""}
+      <p class="ylabel">모은 별자리 ${got.size} / ${CONSTS.length}</p>
+      <div class="ycoll">${CONSTS.map(([id, name, , rare]) => { const have = got.has(id); return `<div class="${have ? "" : "no"}"><span class="i">${outlineConstSVG(id, have)}${have ? "" : '<span class="q">?</span>'}</span>${have ? esc(name.replace(/자리$/, "")) : "???"}${rare ? `<span class="r">✦ ${rare}</span>` : ""}</div>`; }).join("")}</div>
+      <p class="ylabel"><label for="yReview">${y}년 한 줄 회고</label></p>
+      <textarea id="yReview" placeholder="올해 나는 어떤 별이었나요?" style="min-height:96px"></textarea>
+      <p class="chint" id="yReviewStatus"></p>`;
+  }
+  const prevText = keepText && $("yReview") ? $("yReview").value : null;
+  const focused = document.activeElement && document.activeElement.id === "yReview";
+  if (keepText && focused) return;
+  $("yBody").innerHTML = html;
+  $("yBody").querySelectorAll(".ymc").forEach((b) => b.addEventListener("click", () => openConstellation(y, +b.dataset.m)));
+  if ($("yGoReview")) $("yGoReview").onclick = () => $("yReviewSec").scrollIntoView({ behavior: "smooth" });
+  if ($("yReview")) {
+    const saved = state.entries[`review-${y}`];
+    $("yReview").value = prevText !== null ? prevText : (saved && typeof saved.text === "string" ? saved.text : "");
+    $("yReview").addEventListener("input", (e) => {
+      $("yReviewStatus").textContent = "저장 중…";
+      clearTimeout(reviewTimer);
+      const text = e.target.value;
+      reviewTimer = setTimeout(async () => {
+        try { await state.store.saveRaw(`review-${y}`, { text }); $("yReviewStatus").textContent = "저장됨 ✦"; }
+        catch (er) { console.error(er); $("yReviewStatus").textContent = "저장하지 못했어요"; }
+      }, 800);
+    });
+  }
+}
 
 /* 작성 */
 function buildEditor() {
@@ -748,6 +1271,14 @@ function wireUI() {
   $("grid").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
   $("grid").addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) (dx > 0 ? $("prevM") : $("nextM")).click(); });
   $("writeToday").onclick = () => openEditor(todayKey());
+  $("openConst").onclick = () => openConstellation(state.y, state.m);
+  $("cClose").onclick = closeConstellation;
+  $("cSave").onclick = saveConstellation;
+  $("openBook").onclick = () => openYearbook(state.y);
+  $("yClose").onclick = closeYearbook;
+  $("yPrev").onclick = () => { state.yy--; renderYearbook(); };
+  $("yNext").onclick = () => { state.yy++; renderYearbook(); };
+  wireDeco();
   $("vClose").onclick = closeViewer;
   $("vEdit").onclick = () => { const k = state.viewKey; closeViewer(); openEditor(k); };
   $("edClose").onclick = closeEditor;
@@ -768,6 +1299,8 @@ function wireUI() {
     if (e.key !== "Escape") return;
     if (!$("editor").classList.contains("hidden")) closeEditor();
     else if (!$("viewer").classList.contains("hidden")) closeViewer();
+    else if (!$("constel").classList.contains("hidden")) closeConstellation();
+    else if (!$("yearbook").classList.contains("hidden")) closeYearbook();
     else $("setClose").click();
   });
   $("heroSticker").innerHTML = moodSVG("happy", { twinkle: 1 });
@@ -779,6 +1312,8 @@ async function enterHome(store, who) {
   await store.start((all) => {
     state.entries = all; renderCalendar();
     if (state.viewKey && !$("viewer").classList.contains("hidden")) { if (validEntry(all[state.viewKey])) openViewer(state.viewKey); else closeViewer(); }
+    if (!$("constel").classList.contains("hidden") && !state.editing) renderConstellation();
+    if (!$("yearbook").classList.contains("hidden")) renderYearbook(true);
   });
   renderCalendar();
   show("login", false); show("home", true);
@@ -791,7 +1326,7 @@ async function boot() {
     $("loginBtn").textContent = "미리보기로 둘러보기";
     $("loginNote").textContent = "아직 Firebase 설정 전이라 이 기기에만 저장돼요.";
     $("loginBtn").onclick = () => enterHome(demoStore(), "미리보기 모드");
-    $("logoutBtn").onclick = () => { ["settings", "viewer", "editor", "home"].forEach((id) => show(id, false)); show("login", true); lockScroll(); };
+    $("logoutBtn").onclick = () => { ["settings", "yearbook", "constel", "viewer", "editor", "home"].forEach((id) => show(id, false)); show("login", true); lockScroll(); };
     show("demoBar", true);
     show("login", true);
     return;
@@ -809,7 +1344,7 @@ async function boot() {
       else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("로그인하지 못했어요: " + e.code);
     }
   };
-  $("logoutBtn").onclick = async () => { if (state.store) state.store.stop(); await au.signOut(auth); ["settings", "viewer", "editor"].forEach((id) => show(id, false)); lockScroll(); };
+  $("logoutBtn").onclick = async () => { if (state.store) state.store.stop(); await au.signOut(auth); ["settings", "yearbook", "constel", "viewer", "editor"].forEach((id) => show(id, false)); lockScroll(); };
   au.getRedirectResult(auth).catch(() => {});
   au.onAuthStateChanged(auth, async (user) => {
     if (user) enterHome(await firebaseStore(app, user), user.email || "로그인됨");
