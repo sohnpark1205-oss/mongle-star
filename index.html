@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몽글별</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="몽글별">
+<meta name="theme-color" content="#191B36">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6Q50 50 94 50Q50 50 50 94Q50 50 6 50Q50 50 50 6Z' fill='%23FFF1A8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#191B36; --fg:#F4F1FF; --sub:#B9B8D6; --line:#E8E4FF; --acc:#FFF1A8;
+  --card:rgba(255,255,255,.07); --border:rgba(255,255,255,.13); --dotc:#FFFFFF; --sun:#FFB4C2; --sat:#A9C8FF;
+  --btn:#FFF1A8; --btnfg:#2A2540; --sel:rgba(255,241,168,.15); --dim:rgba(185,184,214,.45);
+  --c-food:#FFD27A; --c-day:#9EE0B4; --c-people:#FFAFC5; --c-place:#9FCBFF; --c-season:#C9B5FF; --c-heart:#FFF1A8;
+}
+:root[data-theme="light"]{
+  --bg:#F6F3FA; --fg:#2A2540; --sub:#5E5975; --line:#2F2B4A; --acc:#A87A08;
+  --card:#FFFFFF; --border:#E3DDF0; --dotc:#C9C1E2; --sun:#C2456A; --sat:#2F68B8;
+  --btn:#2A2540; --btnfg:#FFFFFF; --sel:rgba(168,122,8,.12); --dim:rgba(94,89,117,.45);
+  --c-food:#C98A12; --c-day:#2F8F55; --c-people:#CF4F77; --c-place:#2F72C6; --c-season:#7352CC; --c-heart:#B8860B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Gowun Dodum',-apple-system,sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 100px)}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.logo{font-family:'Gaegu',sans-serif;font-weight:700;display:inline-flex;align-items:flex-start;gap:2px;line-height:1;margin:0}
+.logo svg{fill:var(--acc)}
+.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.icon-btn:active{background:var(--card)}
+.icon-btn svg{width:22px;height:22px;stroke:var(--fg);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.stk{display:block;width:100%;height:100%}
+
+/* 로그인 */
+#login{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px;position:relative;z-index:1}
+#login .hero{width:150px;height:150px}
+#login .logo{font-size:56px}
+#login .logo svg{width:22px;height:22px;margin-top:2px}
+#login .tag{font-family:'Gaegu',sans-serif;font-size:22px;color:var(--acc);margin:0}
+.primary{min-height:52px;padding:0 26px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-size:17px;display:inline-flex;align-items:center;gap:10px;margin-top:18px}
+.note{font-size:13px;color:var(--sub);max-width:300px;margin:0}
+
+/* 홈 */
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+header.top .logo{font-size:32px}
+header.top .logo svg{width:13px;height:13px}
+.month{display:flex;align-items:center;justify-content:space-between;margin:6px 0 2px}
+.month h2{margin:0;font-family:'Gaegu',sans-serif;font-size:28px;font-weight:700}
+.count{font-size:14px;color:var(--sub);margin:0 0 12px}
+.count b{color:var(--acc);font-weight:400}
+.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.week span{text-align:center;font-size:12px;color:var(--sub);padding:4px 0}
+.week span:first-child{color:var(--sun)}.week span:last-child{color:var(--sat)}
+.day{position:relative;aspect-ratio:1/1.18;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:4px}
+.day .n{font-size:12px;color:var(--sub);line-height:1.2}
+.day.sun .n{color:var(--sun)}.day.sat .n{color:var(--sat)}
+.day .st{width:86%;max-width:46px;aspect-ratio:1;margin-top:1px}
+.day.today{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.day.today .n{color:var(--acc)}
+.day:disabled{cursor:default}
+.day:disabled .n{color:var(--dim)}
+.day:not(:disabled):active{background:var(--card)}
+.card{margin-top:16px;width:100%;text-align:left;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.card-head{display:flex;align-items:center;gap:10px}
+.card-head .m{width:52px;height:52px;flex:none}
+.card-meta{display:flex;flex-direction:column;min-width:0}
+.card-meta small{font-size:12px;color:var(--sub)}
+.mini-life{display:flex;gap:4px;margin-top:2px}
+.mini-life span{width:26px;height:26px}
+.card p{margin:0;font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.card.empty{align-items:center;text-align:center;color:var(--sub);font-size:14px;padding:18px}
+.fab{position:fixed;right:max(20px,calc(50% - 220px));bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:5;width:60px;height:60px;border-radius:50%;background:var(--btn);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab svg{width:26px;height:26px;stroke:var(--btnfg);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.demo-bar{font-size:12px;color:var(--sub);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin:14px 0 0}
+
+/* 시트 공통 */
+.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet .wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sheet-top h2{margin:0;font-size:18px;font-weight:400}
+
+/* 일기 보기 */
+.view-hero{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+.view-hero .big{width:170px;height:170px}
+.view-hero h3{margin:4px 0 0;font-family:'Gaegu',sans-serif;font-size:30px;font-weight:700}
+.wchip{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:4px 12px 4px 6px;border-radius:999px;background:var(--card);font-size:13px}
+.wchip span.i{width:22px;height:22px}
+.life-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.life-row div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.life-row div span.i{width:52px;height:52px}
+.sec{font-size:13px;color:var(--sub);margin:26px 0 0}
+.divider{height:1px;background:var(--border);margin:22px 0}
+.view-text{margin:0;font-size:16px;line-height:1.85;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.view-text.none{color:var(--sub)}
+.rank{display:block;text-align:center;margin-top:28px;font-size:13px;color:var(--acc)}
+
+/* 작성 */
+.q{font-family:'Gaegu',sans-serif;font-size:26px;font-weight:700;margin:4px 0 12px}
+.sum{display:flex;gap:10px}
+.sumcard{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--card);text-align:left;min-height:60px}
+.sumcard[aria-expanded="true"]{background:var(--sel);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.sumcard .i{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}
+.sumcard .i.empty{border-radius:50%;border:1.5px dashed var(--border)}
+.sumcard small{display:block;font-size:11px;color:var(--sub)}
+.sumcard b{font-weight:400;font-size:15px}
+.label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin:18px 0 8px}
+.label .right{margin-left:auto;color:var(--acc);font-size:13px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--fg);font-size:13px}
+.panel{margin-top:6px}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+@media (min-width:400px){.moods{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:16px;min-height:44px}
+.pick .i{width:100%;max-width:56px;aspect-ratio:1}
+.pick span.t{font-size:12px;color:var(--sub);white-space:nowrap}
+.pick[aria-pressed="true"]{background:var(--sel);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.pick[aria-pressed="true"] span.t{color:var(--fg)}
+.weathers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.weathers .pick .i{max-width:40px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--border);font-size:13px;color:var(--sub)}
+.tabs button[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btnfg)}
+.lifegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
+@media (min-width:420px){.lifegrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.lifegrid .pick .i{max-width:42px}
+.chosen{display:flex;gap:6px;flex-wrap:wrap;min-height:0}
+.chosen button{display:inline-flex;align-items:center;gap:2px;padding:2px 10px 2px 4px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:12px;min-height:34px}
+.chosen button .i{width:26px;height:26px}
+textarea{width:100%;min-height:150px;resize:none;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--fg);font:inherit;font-size:16px;line-height:1.7;padding:12px 14px}
+textarea::placeholder{color:var(--sub)}
+textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.status{font-size:13px;color:var(--sub);flex:1;text-align:center}
+.ghost{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border);font-size:15px}
+.danger{color:var(--sun)}
+.done{min-height:48px;padding:0 24px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-size:16px}
+
+/* 설정 */
+.set-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--border)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnfg)}
+.who{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<svg id="sky" aria-hidden="true"></svg>
+
+<!-- 로그인 -->
+<main id="login" class="hidden">
+  <div class="hero" id="heroSticker"></div>
+  <h1 class="logo">몽글별<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4Q50 50 96 50Q50 50 50 96Q50 50 4 50Q50 50 50 4Z"/></svg></h1>
+  <p class="tag">나는 먼지, 나의 하루는 별자리</p>
+  <button class="primary" id="loginBtn"></button>
+  <p class="note" id="loginNote"></p>
+</main>
+
+<!-- 홈 -->
+<main id="home" class="hidden">
+  <div class="wrap">
+    <header class="top">
+      <span class="logo">몽글별<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4Q50 50 96 50Q50 50 50 96Q50 50 4 50Q50 50 50 4Z"/></svg></span>
+      <button class="icon-btn" id="openSettings" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </header>
+    <div class="month">
+      <button class="icon-btn" id="prevM" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h2 id="monthTitle"></h2>
+      <button class="icon-btn" id="nextM" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="grid" id="grid"></div>
+    <div id="todayCard"></div>
+    <p class="demo-bar hidden" id="demoBar">미리보기 모드예요. 일기가 이 기기에만 저장돼요. Firebase 설정을 넣으면 구글 로그인으로 바뀌어요.</p>
+  </div>
+  <button class="fab" id="writeToday" aria-label="오늘 일기 쓰기"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+</main>
+
+<!-- 일기 보기 -->
+<section class="sheet hidden" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vDate">
+  <div class="wrap">
+    <div class="sheet-top">
+      <button class="icon-btn" id="vClose" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h2 id="vDate"></h2>
+      <button class="icon-btn" id="vEdit" aria-label="수정하기"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+    </div>
+    <div id="vBody"></div>
+  </div>
+</section>
+
+<!-- 작성 -->
+<section class="sheet hidden" id="editor" role="dialog" aria-modal="true" aria-labelledby="edDate">
+  <div class="wrap">
+    <div class="sheet-top">
+      <button class="icon-btn" id="edClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h2 id="edDate"></h2>
+      <span style="width:44px"></span>
+    </div>
+    <p class="q" id="edQ">오늘은 어떤 하루였나요?</p>
+    <div class="sum">
+      <button class="sumcard" id="sumMood" aria-controls="moodPanel"></button>
+      <button class="sumcard" id="sumWeather" aria-controls="weatherPanel"></button>
+    </div>
+    <div class="panel" id="moodPanel"></div>
+    <div class="panel weathers" id="weatherPanel"></div>
+    <div class="label">오늘 한 일 <span class="right" id="lifeCount"></span></div>
+    <div class="chosen" id="chosen"></div>
+    <div class="tabs" id="lifeTabs" style="margin-top:8px"></div>
+    <div class="lifegrid" id="lifeGrid"></div>
+    <div class="label"><label for="edText">한 줄 일기</label></div>
+    <textarea id="edText" placeholder="오늘 하루를 한두 줄로 남겨보세요"></textarea>
+    <div class="row">
+      <button class="ghost danger hidden" id="edDelete">지우기</button>
+      <span class="status" id="edStatus" aria-live="polite"></span>
+      <button class="done" id="edDone">완료</button>
+    </div>
+  </div>
+</section>
+
+<!-- 설정 -->
+<section class="sheet hidden" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="wrap">
+    <div class="sheet-top">
+      <button class="icon-btn" id="setClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h2 id="setTitle">설정</h2>
+      <span style="width:44px"></span>
+    </div>
+    <div class="set-item"><span>화면</span>
+      <div class="seg" id="themeSeg">
+        <button data-v="auto">자동</button><button data-v="dark">다크</button><button data-v="light">라이트</button>
+      </div>
+    </div>
+    <div class="set-item"><span>백업</span><button class="ghost" id="backupBtn">내려받기</button></div>
+    <div class="set-item"><span class="who" id="whoText"></span><button class="ghost" id="logoutBtn">로그아웃</button></div>
+  </div>
+</section>
+
+<script type="module">
+/* ============================================================
+   1) Firebase 설정 — Firebase 콘솔 > 프로젝트 설정 > 내 앱 에서 복사해 붙여넣기
+   비워두면 '미리보기 모드'(이 기기에만 저장)로 동작해요.
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyC3qEoIjHiBb7DUymAhbvpbrh5xsBvckts",
+  authDomain: "mongle-star.firebaseapp.com",
+  projectId: "mongle-star",
+  storageBucket: "mongle-star.firebasestorage.app",
+  messagingSenderId: "657628670530",
+  appId: "1:657628670530:web:4318fb988d68893ef3dbdb"
+};
+const DEMO = !firebaseConfig.apiKey;
+const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
+const MAX_LIFE = 4;
+
+/* ============================================================
+   2) 스티커
+   ============================================================ */
+const T = Math.PI * 2;
+const D = (x, y, r) => `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${(2 * r).toFixed(1)} 0a${r} ${r} 0 1 0 ${(-2 * r).toFixed(1)} 0Z`;
+const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const st4 = (x, y, s) => `M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z`;
+const heart = (x, y, s) => `M${x} ${y + s}Q${x - 1.6 * s} ${y + 0.1 * s} ${x - s} ${y - 0.7 * s}Q${x - 0.5 * s} ${y - 1.3 * s} ${x} ${y - 0.5 * s}Q${x + 0.5 * s} ${y - 1.3 * s} ${x + s} ${y - 0.7 * s}Q${x + 1.6 * s} ${y + 0.1 * s} ${x} ${y + s}Z`;
+function fuzz(seed, cx, cy, r) {
+  let s = seed;
+  const rand = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  const P = (a, rr) => `${(cx + Math.cos(a) * rr).toFixed(1)} ${(cy + Math.sin(a) * rr).toFixed(1)}`;
+  let hair = "", hair2 = "", specks = "";
+  const N = Math.round(r * 2.3), N2 = Math.round(r * 1.4);
+  for (let i = 0; i < N2; i++) { const a = (i / N2) * T + 0.05 + (rand() - 0.5) * 0.12; hair2 += `M${P(a, r - 2)}L${P(a + (rand() - 0.5) * 0.3, r + 2 + rand() * 6)}`; }
+  for (let i = 0; i < N; i++) { const a = (i / N) * T + (rand() - 0.5) * 0.1; hair += `M${P(a, r - 5)}L${P(a + (rand() - 0.5) * 0.25, r + 2 + rand() * 5)}`; }
+  for (let i = 0; i < 3; i++) {
+    let a = rand() * T; if (Math.sin(a) < -0.3) a += Math.PI;
+    const rr = r + 11 + rand() * 4;
+    specks += D(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, +(1 + rand() * 1.1).toFixed(1));
+  }
+  return { body: D(cx, cy, r), hair, hair2, specks };
+}
+const E = {
+  dot: D(42, 50, 3) + D(58, 50, 3), small: D(41, 50, 2.2) + D(59, 50, 2.2), big: D(42, 50, 3.8) + D(58, 50, 3.8),
+  side: D(38, 51, 2.6) + D(54, 51, 2.6), up: D(45, 47, 2.6) + D(61, 47, 2.6), glance: D(45, 51, 2.3) + D(61, 51, 2.3),
+  open: "M44 57Q50 67 56 57Z", star: st4(42, 50, 4.6) + st4(58, 50, 4.6), pupils: D(42, 50, 1.4) + D(58, 50, 1.4)
+};
+const L = {
+  smile: "M45 58Q50 63 55 58", smileSm: "M47 59Q50 62 53 59", smileWide: "M43 57Q50 65 57 57", flat: "M46 60L54 60", frown: "M46 61Q50 57 54 61",
+  wavy: "M44 60Q46 58 48 60Q50 62 52 60Q54 58 56 60", zig: "M44 60L47 58L50 60L53 58L56 60", jag: "M45 61L47.5 58.5L50 61L52.5 58.5L55 61",
+  happy: "M38 51Q42 46 46 51M54 51Q58 46 62 51", content: "M38 49Q42 53 46 49M54 49Q58 53 62 49", line: "M38 50L46 50M54 50L62 50",
+  x: "M39 46L45 50L39 54M61 46L55 50L61 54", angry: "M36 42L45 46M64 42L55 46", worry: "M36 45L45 42M64 45L55 42",
+  droop: "M38 47L46 51M62 47L54 51", under: "M39 55Q42 57 45 55M55 55Q58 57 61 55", o: "M47.5 60a2.5 3 0 1 0 5 0a2.5 3 0 1 0 -5 0",
+  lid: "M38 48L46 48M54 48L62 48", raise: "M36 43Q41 39 46 43M54 43Q59 39 64 43", sadShut: "M38 49Q42 46 46 49M54 49Q58 46 62 49",
+  bigO: "M46 61a4 5 0 1 0 8 0a4 5 0 1 0 -8 0", pout: "M47 59Q50 62 53 59Q50 61 47 59", rings: ring(42, 50, 4) + ring(58, 50, 4),
+  spiral: "M42 50a1.2 1.2 0 1 1 2.4 0a2.4 2.4 0 1 1 -4.8 0a3.6 3.6 0 1 1 7.2 0M58 50a1.2 1.2 0 1 1 2.4 0a2.4 2.4 0 1 1 -4.8 0a3.6 3.6 0 1 1 7.2 0"
+};
+const MK = {
+  zz: "M14 26H20L14 32H20M8 16H12L8 20H12",
+  q: "M72 20Q72 14 78 14Q84 14 84 20Q84 25 78 26V29M78 34.5V34.6",
+  bang: "M80 13V25M80 31V31.1",
+  think: ring(72, 26, 2) + ring(78, 18, 3) + ring(87, 9, 4),
+  cloud: "M36 14H58Q64 14 64 9.5Q64 5 59 5Q57 0 50 0.5Q44 1 42.5 5Q37 5 36 9.5Q35 14 36 14ZM40 19L38.5 23M48 19L46.5 23M56 19L54.5 23",
+  shake: "M14 44L10 46M14 52L9 52M14 60L10 58M86 44L90 46M86 52L91 52M86 60L90 58",
+  light: "M40 18L41.5 13M50 16V11M60 18L58.5 13",
+  hatch: "M30 58L33 54M34 59L37 55M63 59L66 55M67 58L70 54"
+};
+const BLUSH = "M31.5 57a4.5 2.8 0 1 0 9 0a4.5 2.8 0 1 0 -9 0M59.5 57a4.5 2.8 0 1 0 9 0a4.5 2.8 0 1 0 -9 0";
+const TEAR = "M60 55Q57.5 60 60 62.5Q62.5 60 60 55Z", SWEAT = "M70 32Q67 37 70 40Q73 37 70 32Z", DROOL = "M54 61Q52 66 54 68Q56 66 54 61Z";
+const SHINE = D(43.3, 48.7, 1.2) + D(59.3, 48.7, 1.2);
+// [id, 이름, 그룹, 몸 색, 털 색, 눈(점), 표정(선), 옵션]
+const MOOD_DEF = [
+  ["happy", "행복", "좋음", "#F6D55C", "#D9B235", E.dot, L.smile, { b: 1 }],
+  ["excited", "신남", "좋음", "#FDBA5C", "#E0952E", E.open, L.happy, { b: 1 }],
+  ["flutter", "설렘", "좋음", "#F4A7BB", "#D97D95", E.big, L.smileSm, { b: 1, shine: SHINE }],
+  ["proud", "뿌듯", "좋음", "#9BD98A", "#6CBC58", "", L.happy + L.smile],
+  ["calm", "평온", "좋음", "#A8D5B5", "#7DB58E", "", L.content + L.smileSm],
+  ["moved", "감동", "좋음", "#FFC4A3", "#EA9C70", "", L.happy + L.smile, { t: 1 }],
+  ["love", "사랑", "좋음", "#F28CA6", "#D2647F", "", L.content + L.smile, { b: 1 }],
+  ["hopeful", "기대", "좋음", "#FFCF70", "#E8AD3F", E.star, L.smileSm, { b: 1 }],
+  ["grateful", "감사", "좋음", "#F9C9D9", "#E29BB2", "", L.content + L.smile, { b: 1, pink: heart(80, 22, 5.5) }],
+  ["confident", "자신감", "좋음", "#7FD6B0", "#4FB88B", E.dot, L.raise + "M45 59Q51 62 56 57"],
+  ["relieved", "홀가분", "좋음", "#BDE8F5", "#86CBE0", "", L.content + L.smileSm, { mark: MK.light }],
+  ["lol", "웃김", "좋음", "#FFB870", "#E8913B", E.open, L.x, { t: 1 }],
+  ["cozy", "포근", "좋음", "#F3C7A6", "#D9A07A", "", L.content + "M46 59Q50 61.5 54 59", { b: 1 }],
+  ["amazed", "신기", "좋음", "#B9E3A8", "#88C674", E.pupils, L.rings + L.o, { mark: MK.bang }],
+  ["content", "만족", "좋음", "#E9C46A", "#C9A23F", D(58, 50, 3), "M38 51Q42 46 46 51" + L.smileWide],
+  ["meh", "그저 그럼", "보통", "#E3D5BC", "#C2AE8A", E.dot, L.flat],
+  ["blank", "멍", "보통", "#C2DFF0", "#8FBFDA", E.small, L.o],
+  ["sleepy", "졸림", "보통", "#B4BEEC", "#8794D6", "", L.line + L.o, { mark: MK.zz }],
+  ["full", "배부름", "보통", "#FFD69A", "#E9AE5C", "", L.happy + L.smileWide],
+  ["shy", "부끄", "보통", "#FFB3BF", "#E8899A", "", L.content + L.smileSm, { b: 1 }],
+  ["flustered", "당황", "보통", "#E2EA92", "#BFC85A", E.dot, L.wavy, { s: 1 }],
+  ["bored", "심심", "보통", "#D4D0C8", "#ADA89E", E.up, "M45 61L54 59"],
+  ["curious", "궁금", "보통", "#A6D8F0", "#6FBAE0", E.dot, "M54 43Q59 39 64 43" + L.smileSm, { mark: MK.q }],
+  ["lazy", "귀찮음", "보통", "#C8C4E8", "#A29DD4", "", L.lid + "M44 52L46 52M60 52L62 52M45 61Q50 58 55 61"],
+  ["hungry", "배고픔", "보통", "#FFC79A", "#EEA068", E.dot, "M45 57Q50 64 55 57", { d: 1 }],
+  ["thinking", "생각중", "보통", "#BFD8C8", "#8FBBA0", E.up, L.flat, { mark: MK.think }],
+  ["awkward", "어색", "보통", "#EFD9C2", "#D2B593", E.dot, L.zig, { s: 1, mark: MK.hatch }],
+  ["surprised", "놀람", "보통", "#FFE3A3", "#E9C062", E.pupils, L.rings + L.bigO, { mark: MK.bang }],
+  ["tired", "피곤", "힘듦", "#B9B4AE", "#948E87", "", L.line + L.under + L.flat],
+  ["drained", "지침", "힘듦", "#A6B5A0", "#7C8F75", "", L.droop + "M47 61Q50 59 53 61", { s: 1 }],
+  ["sad", "슬픔", "힘듦", "#8FB0DC", "#6589C2", E.dot, L.worry + L.frown],
+  ["tears", "눈물", "힘듦", "#9BCFE8", "#63ABD0", E.dot, L.worry + L.frown, { t: 1 }],
+  ["angry", "화남", "힘듦", "#EC7F63", "#CC5A40", E.dot, L.angry + L.jag],
+  ["annoyed", "짜증", "힘듦", "#F4A06A", "#D97B3F", "", L.line + L.angry + L.wavy],
+  ["worried", "걱정", "힘듦", "#C9B5EA", "#A386D6", E.small, L.worry + L.wavy],
+  ["nervous", "긴장", "힘듦", "#D6C2EE", "#B295DC", E.small, L.zig, { s: 1 }],
+  ["sick", "아픔", "힘듦", "#E2CFBC", "#C2A68C", "", L.line + L.worry, { m: 1 }],
+  ["lonely", "외로움", "힘듦", "#7E9CC9", "#5776AB", E.side, "M45 61L51 61"],
+  ["stuffy", "답답", "힘듦", "#8AC6C0", "#59A49D", "", L.x + L.flat],
+  ["hurt", "서운", "힘듦", "#AFC4E8", "#8099CF", E.glance, L.worry + L.pout],
+  ["anxious", "불안", "힘듦", "#CDBFE0", "#A795C9", E.small, L.worry + L.wavy, { mark: MK.shake }],
+  ["gloomy", "우울", "힘듦", "#8E96B8", "#677097", "", L.sadShut + L.frown, { mark: MK.cloud }],
+  ["wronged", "억울", "힘듦", "#9FC2EA", "#6D9AD6", E.big, L.worry + L.wavy, { t: 1, shine: SHINE }],
+  ["jealous", "질투", "힘듦", "#A9CC7A", "#7FA94F", E.glance, L.lid + "M46 61L54 59.5"],
+  ["regret", "후회", "힘듦", "#B8A9A0", "#94837A", "", L.sadShut + L.worry + L.frown, { s: 1 }],
+  ["scared", "무서움", "힘듦", "#B7B3E6", "#8E88D0", E.pupils, L.rings + L.wavy, { mark: MK.shake }],
+  ["panic", "멘붕", "힘듦", "#D7A6E0", "#B67CC6", "", L.spiral + L.wavy, { s: 1 }],
+  ["sorry", "미안", "힘듦", "#E8C1C8", "#CC97A2", "", L.sadShut + L.worry + L.smileSm, { b: 1, s: 1 }]
+];
+const MOODS = {};
+const moodSVG = (id, opts = {}) => {
+  const m = MOODS[id]; if (!m) return "";
+  return `<svg class="stk" viewBox="0 0 100 100" aria-hidden="true">${opts.halo ? `<path d="${D(50, 52, 40)}" fill="${m.c}" opacity=".14"/>` : ""}${m.inner}${opts.twinkle ? `<path d="${st4(84, 18, 7)}" style="fill:var(--acc)"/>` : ""}</svg>`;
+};
+MOOD_DEF.forEach(([id, n, g, c, e, dots, lines, x = {}], i) => {
+  const f = fuzz(3 + 14 * (i + 1), 50, 52, 28);
+  let s = `<path d="${f.specks}" fill="${e}" opacity=".75"/>`
+    + `<path d="${f.hair2}" stroke="${e}" stroke-width="1.6" stroke-linecap="round" fill="none"/>`
+    + `<path d="${f.hair}" stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`
+    + `<path d="${f.body}" fill="${c}"/>`;
+  if (x.b) s += `<path d="${BLUSH}" fill="#EE8597" opacity=".6"/>`;
+  if (lines) s += `<path d="${lines}" fill="none" stroke="#2A2540" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (dots) s += `<path d="${dots}" fill="#2A2540"/>`;
+  if (x.shine) s += `<path d="${x.shine}" fill="#fff"/>`;
+  if (x.pink) s += `<path d="${x.pink}" fill="#EE8597"/>`;
+  const drop = (x.t ? TEAR : "") + (x.s ? SWEAT : "") + (x.d ? DROOL : "");
+  if (drop) s += `<path d="${drop}" fill="#EAF7FF" stroke="#5AAED6" stroke-width="1.4"/>`;
+  if (x.m) s += `<path d="M37 57L27 53M63 57L73 53" stroke="#BBA996" stroke-width="1.6" fill="none"/><rect x="37" y="54" width="26" height="15" rx="5" fill="#fff" stroke="#BBA996" stroke-width="1.6"/>`;
+  if (x.mark) s += `<path d="${x.mark}" fill="none" style="stroke:var(--line)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  MOODS[id] = { id, n, g, c, inner: s };
+});
+
+const dts = (pts) => pts.map(([x, y]) => D(x, y, 3)).join("");
+const lineSVG = (sym, pts, color, w = 3.4) => `<svg class="stk" viewBox="0 0 100 100" aria-hidden="true"><path d="${sym}" fill="none" style="stroke:var(--line)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${dts(pts)}" style="fill:${color}"/></svg>`;
+const cloudHi = "M32 58H68Q78 58 78 48Q78 39 69 38Q67 26 55 26Q45 26 42 34Q30 34 28 45Q27 58 32 58Z";
+const WEATHER = {};
+[
+  ["sunny", "맑음", "M36 52a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M50 22V28M50 76V82M20 52H26M74 52H80M29 31L33 35M67 69L71 73M71 31L67 35M33 69L29 73", [[50, 22], [80, 52], [29, 73]]],
+  ["cloudy", "구름", "M30 70H70Q82 70 82 58Q82 47 71 46Q69 32 55 32Q44 32 40 42Q26 41 24 54Q22 70 30 70Z", [[24, 54], [55, 32], [82, 58]]],
+  ["rain", "비", cloudHi + "M38 66L35 74M52 66L49 76M66 66L63 74", [[35, 74], [49, 76], [63, 74]]],
+  ["snow", "눈", cloudHi + "M38 68V78M33 73H43M60 70V80M55 75H65", [[55, 26], [28, 45], [50, 84]]],
+  ["wind", "바람", "M18 44H58Q68 44 68 36Q68 28 60 28Q53 28 53 35M18 58H72Q82 58 82 67Q82 76 73 76Q66 76 66 69M26 70H46", [[18, 44], [18, 58], [26, 70]]],
+  ["rainbow", "무지개", "M18 70A32 32 0 0 1 82 70M28 70A22 22 0 0 1 72 70M38 70A12 12 0 0 1 62 70", [[18, 70], [82, 70], [38, 70], [62, 70]]],
+  ["hot", "더움", "M44 26a6 6 0 0 1 12 0V60a10 10 0 1 1 -12 0ZM50 44V64M62 32H68M62 40H68M62 48H68", [[68, 32], [68, 48], [50, 20]]],
+  ["cold", "추움", "M50 22V82M24 37L76 67M76 37L24 67M44 28L50 34L56 28M44 76L50 70L56 76", [[50, 22], [50, 82], [24, 37], [76, 67], [76, 37], [24, 67]]]
+].forEach(([id, n, sym, pts]) => (WEATHER[id] = { id, n, svg: lineSVG(sym, pts, "var(--acc)") }));
+
+let flower = "";
+for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * T / 5; flower += ring(+(50 + Math.cos(a) * 15).toFixed(1), +(52 + Math.sin(a) * 15).toFixed(1), 10); }
+flower += ring(50, 52, 4);
+let star5 = "", star5pts = [];
+for (let k = 0; k < 10; k++) {
+  const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 13 : 30;
+  const x = +(50 + Math.cos(a) * r).toFixed(1), y = +(54 + Math.sin(a) * r).toFixed(1);
+  star5 += (k ? "L" : "M") + x + " " + y; if (!(k % 2)) star5pts.push([x, y]);
+}
+star5 += "Z";
+const LIFE_CATS = [
+  ["food", "음식·카페", [
+    ["커피", "M30 44H66V60Q66 74 48 74Q30 74 30 60ZM66 49Q77 49 77 57Q77 65 66 65M42 36Q39 31 42 26M54 36Q51 31 54 26", [[30, 44], [66, 44], [48, 74]]],
+    ["라떼", "M34 34H66L62 78H38ZM32 34H68M50 34L56 20M37 50H63", [[32, 34], [68, 34], [56, 20], [62, 78]]],
+    ["빵", "M20 60Q20 40 50 40Q80 40 80 60Q80 70 70 70H30Q20 70 20 60ZM36 46L32 54M50 44L46 54M64 46L60 54", [[20, 60], [80, 60], [30, 70], [70, 70]]],
+    ["케이크", "M26 52H74V74H26ZM26 62Q32 66 38 62Q44 66 50 62Q56 66 62 62Q68 66 74 62M50 52V40M50 34Q47 30 50 26Q53 30 50 34", [[26, 52], [74, 52], [26, 74], [74, 74]]],
+    ["밥", "M24 52H76Q76 76 50 76Q24 76 24 52ZM30 52Q30 34 50 34Q70 34 70 52M64 22L48 42M72 26L54 44", [[24, 52], [76, 52], [50, 34], [50, 76]]],
+    ["면", "M22 54H78Q78 78 50 78Q22 78 22 54ZM40 54Q36 44 42 36M50 54Q46 42 52 34M60 54Q56 44 62 36M34 26L74 40", [[22, 54], [78, 54], [34, 26], [74, 40]]],
+    ["고기", "M26 46Q28 28 50 28Q74 28 76 46Q78 66 56 72Q40 76 32 66Q24 58 26 46ZM50 46a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M36 50Q38 40 46 36", [[26, 46], [76, 46], [56, 72]]],
+    ["치킨", "M42 58Q30 46 40 34Q52 22 66 30Q80 40 70 56Q60 68 42 58ZM42 58L30 70M30 70Q24 68 22 74Q22 80 28 78Q30 84 36 80Q40 76 34 72", [[66, 30], [22, 74], [36, 80]]],
+    ["피자", "M24 30Q50 18 76 30L50 80ZM24 30Q50 36 76 30M40 44a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M52 56a3 3 0 1 0 6 0a3 3 0 1 0 -6 0", [[24, 30], [76, 30], [50, 80]]],
+    ["떡볶이", "M20 56H80Q78 72 50 72Q22 72 20 56ZM32 48H46M40 40H54M52 48H66M60 40H70", [[20, 56], [80, 56], [50, 72]]],
+    ["과일", "M50 38Q40 30 32 36Q22 44 28 62Q34 78 50 72Q66 78 72 62Q78 44 68 36Q60 30 50 38ZM50 38Q50 28 56 22M52 30Q60 24 66 28", [[50, 38], [56, 22], [50, 72]]],
+    ["디저트", "M36 46L50 80L64 46M34 46Q30 32 42 30Q44 20 54 22Q66 22 66 34Q72 40 66 46Z", [[36, 46], [64, 46], [50, 80], [54, 22]]],
+    ["맥주", "M30 34H62V76H30ZM62 44H72V66H62M30 34Q30 24 40 26Q46 20 54 26Q64 24 62 34M40 46V66M52 46V66", [[30, 76], [62, 76], [72, 44], [72, 66]]],
+    ["와인", "M38 22H62Q64 44 50 52Q36 44 38 22ZM50 52V76M38 78H62M39 34H61", [[38, 22], [62, 22], [38, 78], [62, 78]]]
+  ]],
+  ["day", "일상", [
+    ["회사", "M28 32H72V60H28ZM18 66H82M38 42H50M38 50H60", [[28, 32], [72, 32], [18, 66], [82, 66]]],
+    ["야근", "M24 40H64V64H24ZM16 70H72M85.3 28.6A11.7 11.7 0 1 1 72.6 15.9A9.1 9.1 0 0 0 85.3 28.6Z", [[24, 40], [64, 40], [16, 70], [72, 70]]],
+    ["회의", "M20 28H56V50H34L26 58V50H20ZM48 58V64H66L74 72V64H80V42H64", [[20, 28], [56, 28], [80, 42], [74, 72]]],
+    ["운동", "M32 52H68M24 38V66M32 42V62M76 38V66M68 42V62", [[24, 38], [76, 38], [24, 66], [76, 66]]],
+    ["산책", "M22 72V48Q30 50 36 44L46 54Q58 58 70 58Q80 60 80 66V72ZM22 66H80M50 54L46 60M60 57L56 62", [[22, 48], [36, 44], [80, 72], [22, 72]]],
+    ["독서", "M50 32Q38 24 22 28V72Q38 68 50 76Q62 68 78 72V28Q62 24 50 32ZM50 32V76", [[22, 28], [78, 28], [22, 72], [78, 72]]],
+    ["영화", "M24 42H76V74H24ZM24 42V30H76V42M36 30L30 42M52 30L46 42M68 30L62 42", [[24, 30], [76, 30], [24, 74], [76, 74]]],
+    ["TV", "M22 34H78V70H22ZM40 22L50 32L60 22M40 80H60", [[22, 34], [78, 34], [40, 22], [60, 22]]],
+    ["게임", "M34 38H66Q80 38 82 56Q84 72 72 70L62 60H38L28 70Q16 72 18 56Q20 38 34 38ZM32 50V58M28 54H36M64 51h0.1M70 56h0.1", [[34, 38], [66, 38], [28, 70], [72, 70]]],
+    ["쇼핑", "M26 38H74L70 80H30ZM40 38V32Q40 22 50 22Q60 22 60 32V38", [[26, 38], [74, 38], [30, 80], [70, 80]]],
+    ["청소", "M64 18L46 56M30 56H58L66 80H22ZM34 66L32 80M44 66V80M54 66L56 80", [[64, 18], [30, 56], [58, 56], [22, 80]]],
+    ["요리", "M24 46H76V70Q76 78 68 78H32Q24 78 24 70ZM18 52H24M76 52H82M36 46V40H64V46M50 40V34", [[18, 52], [82, 52], [50, 34], [24, 46], [76, 46]]],
+    ["공부", "M28 24H62V78H28ZM36 36H54M36 46H54M36 56H46M72 30L80 38L58 70L50 72L52 64Z", [[28, 24], [28, 78], [80, 38], [50, 72]]],
+    ["꿀잠", "M77.2 52.9A28.8 28.8 0 1 1 45.9 21.6A22.4 22.4 0 0 0 77.2 52.9ZM68 24H75L68 31H75", [[77.2, 52.9], [45.9, 21.6]]]
+  ]],
+  ["people", "사람", [
+    ["가족", ring(36, 38, 8) + ring(64, 38, 8) + ring(50, 58, 6) + "M22 72Q22 52 36 52Q42 52 45 56M78 72Q78 52 64 52Q58 52 55 56M40 78Q40 68 50 68Q60 68 60 78", [[22, 72], [78, 72], [40, 78], [60, 78]]],
+    ["아이", ring(50, 50, 18) + "M44 34Q50 26 56 32M44 50h0.1M56 50h0.1M45 58Q50 62 55 58", [[32, 50], [68, 50], [50, 68]]],
+    ["친구", ring(38, 38, 9) + ring(62, 38, 9) + "M20 76Q20 54 38 54Q48 54 52 62M80 76Q80 54 62 54Q52 54 48 62", [[20, 76], [80, 76], [50, 62]]],
+    ["데이트", "M50 74Q22 56 24 40Q26 28 38 28Q46 28 50 36Q54 28 62 28Q74 28 76 40Q78 56 50 74ZM74 30Q66 24 66 19Q66 15 70 15Q73 15 74 18Q75 15 78 15Q82 15 82 19Q82 24 74 30Z", [[24, 40], [76, 40], [50, 74]]],
+    ["혼자", ring(50, 34, 10) + "M30 78Q30 52 50 52Q70 52 70 78", [[30, 78], [70, 78], [50, 24]]],
+    ["동료", ring(50, 32, 10) + "M28 78Q28 52 50 52Q72 52 72 78M50 52L46 60L50 74L54 60Z", [[28, 78], [72, 78], [50, 74]]],
+    ["생일", "M50 22L30 76H70ZM38 54L58 46M34 66L66 54" + ring(50, 17, 4), [[30, 76], [70, 76]]],
+    ["선물", "M24 44H76V54H24ZM28 54V78H72V54M50 44V78M50 44Q40 28 32 34Q28 40 50 44Q60 28 68 34Q72 40 50 44", [[24, 44], [76, 44], [28, 78], [72, 78]]]
+  ]],
+  ["place", "장소·이동", [
+    ["집", "M22 52L50 28L78 52M30 46V76H70V46M44 76V62H56V76", [[22, 52], [50, 28], [78, 52], [30, 76], [70, 76]]],
+    ["카페", "M24 40H76L72 28H28ZM24 40Q30 48 37 40Q43 48 50 40Q57 48 63 40Q70 48 76 40M28 46V78H72V46M42 78V60H58V78", [[28, 28], [72, 28], [28, 78], [72, 78]]],
+    ["맛집", "M30 20V40Q30 50 36 50Q42 50 42 40V20M36 20V50M36 50V80M64 80V20Q72 30 72 50H64", [[30, 20], [42, 20], [36, 80], [64, 20], [64, 80]]],
+    ["여행", "M24 38H76V76H24ZM40 38V28H60V38M38 38V76M62 38V76", [[24, 38], [76, 38], [24, 76], [76, 76]]],
+    ["비행기", "M18 54L82 30L62 74L52 58ZM52 58L82 30M52 58L50 72", [[18, 54], [82, 30], [62, 74]]],
+    ["차", "M20 60V50L30 36H66L78 50H82V60ZM34 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M58 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0", [[30, 36], [66, 36], [20, 60], [82, 60]]],
+    ["바다", "M18 50Q26 42 34 50Q42 58 50 50Q58 42 66 50Q74 58 82 50M18 66Q26 58 34 66Q42 74 50 66Q58 58 66 66Q74 74 82 66" + ring(66, 28, 8), [[18, 50], [82, 50], [18, 66], [82, 66]]],
+    ["산", "M14 76L40 36L56 58L66 46L86 76ZM34 46L40 54L46 46", [[14, 76], [40, 36], [66, 46], [86, 76]]],
+    ["공원", "M50 80V58M50 68L42 62M50 20Q72 20 72 40Q72 58 50 58Q28 58 28 40Q28 20 50 20ZM34 80H66", [[50, 20], [28, 40], [72, 40], [34, 80], [66, 80]]],
+    ["병원", "M26 30H74V78H26ZM50 40V60M40 50H60M44 78V68H56V78", [[26, 30], [74, 30], [26, 78], [74, 78]]]
+  ]],
+  ["season", "시즌·기념일", [
+    ["새해", "M50 46V22M54 48L74 36M54 56L74 66M50 58V82M46 56L26 66M46 48L26 36" + ring(50, 52, 3), [[50, 22], [74, 36], [74, 66], [50, 82], [26, 66], [26, 36]]],
+    ["벚꽃", flower, [[50, 25], [78, 43], [33, 74]]],
+    ["여름휴가", "M22 50Q24 26 50 24Q76 26 78 50Q71 44 64 50Q57 44 50 50Q43 44 36 50Q29 44 22 50ZM50 50L58 80M40 80H76", [[22, 50], [78, 50], [50, 24], [58, 80]]],
+    ["단풍", "M50 18L58 36L74 30L68 48L82 54L64 62L66 76L50 68L34 76L36 62L18 54L32 48L26 30L42 36ZM50 68V84", [[50, 18], [82, 54], [18, 54], [50, 84]]],
+    ["할로윈", "M50 30Q28 30 24 52Q22 76 50 76Q78 76 76 52Q72 30 50 30ZM50 30Q40 50 50 76M50 30Q60 50 50 76M50 30V20L58 18", [[24, 52], [76, 52], [50, 76], [58, 18]]],
+    ["크리스마스", "M50 18L30 46H40L24 70H76L60 46H70ZM46 70V80H54V70", [[50, 18], [24, 70], [76, 70], [30, 46], [70, 46]]],
+    ["기념일", "M24 30H76V78H24ZM24 42H76M36 24V34M64 24V34M50 70Q38 62 40 55Q42 50 46 50Q49 50 50 54Q51 50 54 50Q58 50 60 55Q62 62 50 70Z", [[24, 30], [76, 30], [24, 78], [76, 78]]],
+    ["명절", "M34 44Q20 60 30 74Q38 80 50 80Q62 80 70 74Q80 60 66 44ZM34 44H66M38 44Q36 34 42 30M62 44Q64 34 58 30M42 30Q50 36 58 30", [[34, 44], [66, 44], [50, 80]]]
+  ]],
+  ["heart", "마음", [
+    ["하트", "M50 76Q20 58 22 40Q24 26 37 26Q46 26 50 35Q54 26 63 26Q76 26 78 40Q80 58 50 76Z", [[22, 40], [78, 40], [50, 76], [50, 35]]],
+    ["별", star5, star5pts],
+    ["체크", "M24 52L42 70L78 32", [[24, 52], [42, 70], [78, 32]]],
+    ["불꽃", "M50 18Q60 34 68 44Q78 58 70 70Q62 80 50 80Q38 80 30 70Q22 58 34 46Q36 56 42 58Q38 40 50 18ZM50 80Q40 72 44 62Q48 66 52 60Q58 70 50 80", [[50, 18], [34, 46], [50, 80]]],
+    ["왕관", "M22 70L18 34L36 50L50 24L64 50L82 34L78 70ZM22 80H78", [[18, 34], [50, 24], [82, 34], [22, 70], [78, 70]]],
+    ["네잎클로버", ring(50, 38, 11) + ring(63, 51, 11) + ring(50, 64, 11) + ring(37, 51, 11) + "M58 66Q64 76 72 82", [[72, 82], [50, 27], [74, 51]]]
+  ]]
+];
+const LIFE = {};
+LIFE_CATS.forEach(([cat, , items]) => items.forEach(([n, sym, pts]) => {
+  LIFE[n] = { n, cat, svg: lineSVG(sym, pts, `var(--c-${cat})`), svgSm: lineSVG(sym, pts, `var(--c-${cat})`, 4.4) };
+}));
+
+/* 밤하늘 */
+(function sky() {
+  let s = 11; const rand = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  let d = "", st = "";
+  for (let i = 0; i < 70; i++) d += D(rand() * 400, rand() * 860, +(0.5 + rand() * 0.9).toFixed(1));
+  for (let i = 0; i < 6; i++) st += st4(Math.round(rand() * 400), Math.round(rand() * 860), 3 + Math.round(rand() * 3));
+  const el = document.getElementById("sky");
+  el.setAttribute("viewBox", "0 0 400 860"); el.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  el.innerHTML = `<path d="${d}" style="fill:var(--dotc)" opacity=".4"/><path d="${st}" style="fill:var(--acc)" opacity=".45"/>`;
+})();
+
+/* ============================================================
+   3) 저장소 (Firebase 또는 미리보기)
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const state = { entries: {}, y: 0, m: 0, key: null, draft: null, store: null, panel: null, tab: "day", viewKey: null };
+const pad = (n) => String(n).padStart(2, "0");
+const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayKey = () => keyOf(new Date());
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clean = (v) => ({ mood: v.mood, weather: v.weather || null, life: (v.life || []).filter((n) => LIFE[n]).slice(0, MAX_LIFE), text: v.text || "" });
+
+function demoStore() {
+  const K = "mongle-star-demo";
+  let mem = {};
+  try { mem = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) {}
+  const persist = () => { try { localStorage.setItem(K, JSON.stringify(mem)); } catch (e) {} };
+  return {
+    async start(onData) { this.onData = onData; onData({ ...mem }); },
+    async save(k, v) { mem[k] = { ...clean(v), updatedAt: Date.now() }; persist(); this.onData({ ...mem }); },
+    async remove(k) { delete mem[k]; persist(); this.onData({ ...mem }); },
+    stop() {}
+  };
+}
+async function firebaseStore(app, user) {
+  const fs = await import(FB + "firebase-firestore.js");
+  let db;
+  try { db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache() }); } catch (e) { db = fs.getFirestore(app); }
+  const col = fs.collection(db, "users", user.uid, "entries");
+  let unsub = null;
+  return {
+    async start(onData) {
+      unsub = fs.onSnapshot(col, (snap) => { const all = {}; snap.forEach((d) => (all[d.id] = d.data())); onData(all); },
+        (err) => { console.error(err); alert("일기를 불러오지 못했어요. 인터넷 연결이나 Firestore 규칙을 확인해 주세요."); });
+    },
+    async save(k, v) { await fs.setDoc(fs.doc(col, k), { ...clean(v), updatedAt: fs.serverTimestamp() }); },
+    async remove(k) { await fs.deleteDoc(fs.doc(col, k)); },
+    stop() { if (unsub) unsub(); }
+  };
+}
+
+/* ============================================================
+   4) 화면
+   ============================================================ */
+const show = (id, on) => $(id).classList.toggle("hidden", !on);
+const lockScroll = () => { const open = ["viewer", "editor", "settings"].some((id) => !$(id).classList.contains("hidden")); document.body.style.overflow = open ? "hidden" : ""; };
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+const dateLabel = (k) => { const [y, m, d] = k.split("-").map(Number); return `${m}월 ${d}일 (${WD[new Date(y, m - 1, d).getDay()]})`; };
+const validEntry = (e) => e && MOODS[e.mood];
+
+function renderCalendar() {
+  const { y, m } = state;
+  $("monthTitle").textContent = `${y}년 ${m + 1}월`;
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m + 1, 0).getDate();
+  const tk = todayKey();
+  const grid = $("grid");
+  grid.innerHTML = "";
+  for (let i = 0; i < first; i++) grid.appendChild(document.createElement("span"));
+  let stars = 0;
+  for (let d = 1; d <= days; d++) {
+    const k = `${y}-${pad(m + 1)}-${pad(d)}`;
+    const e = state.entries[k];
+    const dow = (first + d - 1) % 7;
+    const b = document.createElement("button");
+    b.className = "day" + (dow === 0 ? " sun" : dow === 6 ? " sat" : "") + (k === tk ? " today" : "");
+    b.disabled = k > tk;
+    const ok = validEntry(e);
+    if (ok) stars++;
+    b.setAttribute("aria-label", `${m + 1}월 ${d}일${ok ? ", " + MOODS[e.mood].n : ""}`);
+    b.innerHTML = `<span class="n">${d}</span>` + (ok ? `<span class="st">${moodSVG(e.mood)}</span>` : "");
+    b.addEventListener("click", () => (ok ? openViewer(k) : openEditor(k)));
+    grid.appendChild(b);
+  }
+  $("count").innerHTML = stars ? `이번 달 <b>${stars}번</b> 반짝였어요` : "이번 달 첫 별을 띄워볼까요?";
+  renderTodayCard();
+}
+
+function renderTodayCard() {
+  const tk = todayKey(), e = state.entries[tk], box = $("todayCard");
+  if (validEntry(e)) {
+    box.innerHTML = `<button class="card" id="todayOpen">
+      <div class="card-head"><span class="m">${moodSVG(e.mood)}</span>
+        <span class="card-meta"><small>${dateLabel(tk)} · 오늘 · ${MOODS[e.mood].n}</small>
+        <span class="mini-life">${(e.life || []).filter((n) => LIFE[n]).map((n) => `<span title="${esc(n)}">${LIFE[n].svgSm}</span>`).join("")}</span></span></div>
+      ${e.text ? `<p>${esc(e.text)}</p>` : ""}</button>`;
+    $("todayOpen").onclick = () => openViewer(tk);
+  } else {
+    box.innerHTML = `<button class="card empty" id="todayOpen">오늘의 별을 아직 띄우지 않았어요 ✦<br>눌러서 오늘 하루를 남겨보세요</button>`;
+    $("todayOpen").onclick = () => openEditor(tk);
+  }
+}
+
+/* 일기 보기 */
+function rankInMonth(k) {
+  const pre = k.slice(0, 7);
+  const list = Object.keys(state.entries).filter((x) => x.startsWith(pre) && validEntry(state.entries[x])).sort();
+  return list.indexOf(k) + 1;
+}
+function openViewer(k) {
+  const e = state.entries[k];
+  if (!validEntry(e)) return openEditor(k);
+  state.viewKey = k;
+  $("vDate").textContent = dateLabel(k);
+  const life = (e.life || []).filter((n) => LIFE[n]);
+  const w = e.weather && WEATHER[e.weather];
+  const m = Number(k.slice(5, 7));
+  $("vBody").innerHTML = `
+    <div class="view-hero"><span class="big">${moodSVG(e.mood, { halo: 1, twinkle: 1 })}</span>
+      <h3>${MOODS[e.mood].n}</h3>
+      ${w ? `<span class="wchip"><span class="i">${w.svg}</span>${w.n}</span>` : ""}</div>
+    ${life.length ? `<p class="sec">오늘 한 일</p><div class="life-row">${life.map((n) => `<div><span class="i">${LIFE[n].svg}</span>${esc(n)}</div>`).join("")}</div>` : ""}
+    <div class="divider"></div>
+    <p class="view-text${e.text ? "" : " none"}">${e.text ? esc(e.text) : "글 없이 별만 띄운 날이에요."}</p>
+    <span class="rank">✦ ${m}월의 ${rankInMonth(k)}번째 별</span>`;
+  show("viewer", true); $("viewer").scrollTop = 0; lockScroll();
+}
+function closeViewer() { state.viewKey = null; show("viewer", false); lockScroll(); }
+
+/* 작성 */
+function buildEditor() {
+  const groups = ["좋음", "보통", "힘듦"];
+  $("moodPanel").innerHTML = groups.map((g) => `
+    <div class="label"><span class="chip">${g}</span></div>
+    <div class="moods">${Object.values(MOODS).filter((x) => x.g === g).map((x) =>
+      `<button class="pick" data-mood="${x.id}" aria-pressed="false"><span class="i">${moodSVG(x.id)}</span><span class="t">${x.n}</span></button>`).join("")}</div>`).join("");
+  $("weatherPanel").innerHTML = Object.values(WEATHER).map((x) =>
+    `<button class="pick" data-weather="${x.id}" aria-pressed="false"><span class="i">${x.svg}</span><span class="t">${x.n}</span></button>`).join("");
+  $("lifeTabs").innerHTML = LIFE_CATS.map(([cat, name]) => `<button data-tab="${cat}" aria-pressed="false">${name}</button>`).join("");
+
+  $("moodPanel").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-mood]"); if (!b) return;
+    state.draft.mood = b.dataset.mood;
+    state.panel = state.draft.weather ? null : "weather";
+    syncEditor(); scheduleSave();
+  });
+  $("weatherPanel").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-weather]"); if (!b) return;
+    state.draft.weather = state.draft.weather === b.dataset.weather ? null : b.dataset.weather;
+    state.panel = null; syncEditor(); scheduleSave();
+  });
+  $("sumMood").onclick = () => { state.panel = state.panel === "mood" ? null : "mood"; syncEditor(); };
+  $("sumWeather").onclick = () => { state.panel = state.panel === "weather" ? null : "weather"; syncEditor(); };
+  $("lifeTabs").addEventListener("click", (ev) => { const b = ev.target.closest("[data-tab]"); if (!b) return; state.tab = b.dataset.tab; syncLife(); });
+  $("lifeGrid").addEventListener("click", (ev) => { const b = ev.target.closest("[data-life]"); if (b) toggleLife(b.dataset.life); });
+  $("chosen").addEventListener("click", (ev) => { const b = ev.target.closest("[data-life]"); if (b) toggleLife(b.dataset.life); });
+}
+function toggleLife(n) {
+  const list = state.draft.life;
+  const i = list.indexOf(n);
+  if (i >= 0) list.splice(i, 1);
+  else if (list.length >= MAX_LIFE) { $("edStatus").textContent = `오늘 한 일은 ${MAX_LIFE}개까지 고를 수 있어요`; return; }
+  else list.push(n);
+  syncLife(); scheduleSave();
+}
+function syncEditor() {
+  const d = state.draft, m = d.mood && MOODS[d.mood], w = d.weather && WEATHER[d.weather];
+  $("sumMood").innerHTML = `<span class="i${m ? "" : " empty"}">${m ? moodSVG(m.id) : ""}</span><span><small>기분</small><b>${m ? m.n : "골라주세요"}</b></span>`;
+  $("sumWeather").innerHTML = `<span class="i${w ? "" : " empty"}">${w ? w.svg : ""}</span><span><small>날씨</small><b>${w ? w.n : "선택 안 함"}</b></span>`;
+  $("sumMood").setAttribute("aria-expanded", String(state.panel === "mood"));
+  $("sumWeather").setAttribute("aria-expanded", String(state.panel === "weather"));
+  show("moodPanel", state.panel === "mood");
+  show("weatherPanel", state.panel === "weather");
+  document.querySelectorAll("[data-mood]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mood === d.mood)));
+  document.querySelectorAll("[data-weather]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.weather === d.weather)));
+  syncLife();
+}
+function syncLife() {
+  const sel = state.draft.life;
+  $("lifeCount").textContent = `${sel.length} / ${MAX_LIFE}`;
+  $("chosen").innerHTML = sel.map((n) => `<button data-life="${esc(n)}" aria-label="${esc(n)} 빼기"><span class="i">${LIFE[n].svgSm}</span>${esc(n)} ✕</button>`).join("");
+  document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === state.tab)));
+  const items = LIFE_CATS.find(([c]) => c === state.tab)[2];
+  $("lifeGrid").innerHTML = items.map(([n]) => `<button class="pick" data-life="${esc(n)}" aria-pressed="${sel.includes(n)}"><span class="i">${LIFE[n].svg}</span><span class="t">${esc(n)}</span></button>`).join("");
+}
+function openEditor(k) {
+  state.key = k;
+  const e = state.entries[k];
+  state.draft = { mood: e ? e.mood : null, weather: e ? e.weather || null : null, life: e && Array.isArray(e.life) ? e.life.filter((n) => LIFE[n]) : [], text: e ? e.text || "" : "" };
+  if (!MOODS[state.draft.mood]) state.draft.mood = null;
+  state.panel = state.draft.mood ? null : "mood";
+  $("edDate").textContent = dateLabel(k);
+  $("edQ").textContent = k === todayKey() ? "오늘은 어떤 하루였나요?" : "이날은 어떤 하루였나요?";
+  $("edText").value = state.draft.text;
+  $("edStatus").textContent = validEntry(e) ? "" : "기분부터 골라주세요";
+  show("edDelete", validEntry(e));
+  syncEditor();
+  show("editor", true); $("editor").scrollTop = 0; lockScroll();
+}
+let saveTimer = null;
+function scheduleSave() {
+  if (!state.draft.mood) { $("edStatus").textContent = "기분을 골라야 저장돼요"; return; }
+  $("edStatus").textContent = "저장 중…";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 700);
+}
+async function flushSave() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!state.key || !state.draft || !state.draft.mood) return;
+  const k = state.key, v = { ...state.draft, life: [...state.draft.life] };
+  try { await state.store.save(k, v); if (state.key === k) { $("edStatus").textContent = "저장됨 ✦"; show("edDelete", true); } }
+  catch (e) { console.error(e); $("edStatus").textContent = "저장하지 못했어요. 다시 시도해 주세요"; }
+}
+async function closeEditor() {
+  if (saveTimer) await flushSave();
+  const k = state.key;
+  state.key = null;
+  show("editor", false);
+  if (k && validEntry(state.entries[k])) openViewer(k); else lockScroll();
+}
+
+/* 테마 */
+function getThemePref() { try { return localStorage.getItem("mongle-star-theme") || "auto"; } catch (e) { return "auto"; } }
+function applyTheme() {
+  const p = getThemePref();
+  const dark = p === "dark" || (p === "auto" && !matchMedia("(prefers-color-scheme: light)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#191B36" : "#F6F3FA";
+  document.querySelectorAll("#themeSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === p)));
+}
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme);
+
+function backup() {
+  const blob = new Blob([JSON.stringify({ app: "몽글별", exportedAt: new Date().toISOString(), entries: state.entries }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `mongle-star-backup-${todayKey()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ============================================================
+   5) 시작
+   ============================================================ */
+function wireUI() {
+  const now = new Date(); state.y = now.getFullYear(); state.m = now.getMonth();
+  buildEditor();
+  $("prevM").onclick = () => { if (--state.m < 0) { state.m = 11; state.y--; } renderCalendar(); };
+  $("nextM").onclick = () => { if (++state.m > 11) { state.m = 0; state.y++; } renderCalendar(); };
+  let sx = null;
+  $("grid").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+  $("grid").addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) (dx > 0 ? $("prevM") : $("nextM")).click(); });
+  $("writeToday").onclick = () => openEditor(todayKey());
+  $("vClose").onclick = closeViewer;
+  $("vEdit").onclick = () => { const k = state.viewKey; closeViewer(); openEditor(k); };
+  $("edClose").onclick = closeEditor;
+  $("edDone").onclick = closeEditor;
+  $("edText").addEventListener("input", (e) => { state.draft.text = e.target.value; scheduleSave(); });
+  $("edDelete").onclick = async () => {
+    if (!confirm("이 날의 일기를 지울까요? 되돌릴 수 없어요.")) return;
+    clearTimeout(saveTimer); saveTimer = null;
+    const k = state.key; state.key = null;
+    try { await state.store.remove(k); } catch (e) { alert("지우지 못했어요. 다시 시도해 주세요."); }
+    show("editor", false); lockScroll();
+  };
+  $("openSettings").onclick = () => { show("settings", true); lockScroll(); };
+  $("setClose").onclick = () => { show("settings", false); lockScroll(); };
+  $("themeSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; try { localStorage.setItem("mongle-star-theme", b.dataset.v); } catch (er) {} applyTheme(); });
+  $("backupBtn").onclick = backup;
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!$("editor").classList.contains("hidden")) closeEditor();
+    else if (!$("viewer").classList.contains("hidden")) closeViewer();
+    else $("setClose").click();
+  });
+  $("heroSticker").innerHTML = moodSVG("happy", { twinkle: 1 });
+}
+
+async function enterHome(store, who) {
+  state.store = store;
+  $("whoText").textContent = who;
+  await store.start((all) => {
+    state.entries = all; renderCalendar();
+    if (state.viewKey && !$("viewer").classList.contains("hidden")) { if (validEntry(all[state.viewKey])) openViewer(state.viewKey); else closeViewer(); }
+  });
+  renderCalendar();
+  show("login", false); show("home", true);
+}
+
+async function boot() {
+  applyTheme();
+  wireUI();
+  if (DEMO) {
+    $("loginBtn").textContent = "미리보기로 둘러보기";
+    $("loginNote").textContent = "아직 Firebase 설정 전이라 이 기기에만 저장돼요.";
+    $("loginBtn").onclick = () => enterHome(demoStore(), "미리보기 모드");
+    $("logoutBtn").onclick = () => { ["settings", "viewer", "editor", "home"].forEach((id) => show(id, false)); show("login", true); lockScroll(); };
+    show("demoBar", true);
+    show("login", true);
+    return;
+  }
+  const [{ initializeApp }, au] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-auth.js")]);
+  const app = initializeApp(firebaseConfig);
+  const auth = au.getAuth(app);
+  const provider = new au.GoogleAuthProvider();
+  $("loginBtn").innerHTML = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google로 로그인`;
+  $("loginNote").textContent = "내 계정으로만 열리는 나만의 일기장이에요.";
+  $("loginBtn").onclick = async () => {
+    try { await au.signInWithPopup(auth, provider); }
+    catch (e) {
+      if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") await au.signInWithRedirect(auth, provider);
+      else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("로그인하지 못했어요: " + e.code);
+    }
+  };
+  $("logoutBtn").onclick = async () => { if (state.store) state.store.stop(); await au.signOut(auth); ["settings", "viewer", "editor"].forEach((id) => show(id, false)); lockScroll(); };
+  au.getRedirectResult(auth).catch(() => {});
+  au.onAuthStateChanged(auth, async (user) => {
+    if (user) enterHome(await firebaseStore(app, user), user.email || "로그인됨");
+    else { state.entries = {}; show("home", false); show("login", true); }
+  });
+}
+boot();
+</script>
+</body>
+</html>
